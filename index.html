@@ -1,1223 +1,1297 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>قائمة أسعار - منتجات شعلان</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="manifest" href="./manifest.json">
-    <style>
-        /* ===== CSS Variables ===== */
-        :root {
-            --primary: #7c3aed;
-            --primary-dark: #5b21b6;
-            --primary-light: #8b5cf6;
-            --secondary: #0ea5e9;
-            --gradient-main: linear-gradient(135deg, #7c3aed, #0ea5e9);
-            --gradient-card: linear-gradient(135deg, #f8fafc, #f1f5f9);
-            --shadow-lg: 0 20px 60px rgba(124, 58, 237, 0.15);
-            --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.08);
-            --radius-xl: 28px;
-            --radius-lg: 20px;
-            --radius-md: 16px;
-            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: 'Segoe UI', 'Tahoma', system-ui, sans-serif;
-            background: #f0f4ff;
-            padding: 24px;
-            color: #0f172a;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .container {
-            max-width: 1440px;
-            margin: 0 auto;
-            flex: 1;
-            width: 100%;
-        }
-
-        /* ===== Header ===== */
-        .app-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 16px;
-            margin-bottom: 12px;
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            padding: 20px 32px;
-            border-radius: var(--radius-xl);
-            box-shadow: var(--shadow-md);
-            border: 1px solid rgba(255, 255, 255, 0.5);
-            transition: var(--transition);
-        }
-
-        .app-header:hover {
-            box-shadow: var(--shadow-lg);
-        }
-
-        .logo-section {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-        }
-
-        .app-logo {
-            width: 64px;
-            height: 64px;
-            background: var(--gradient-main);
-            border-radius: var(--radius-md);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 2rem;
-            box-shadow: 0 8px 32px rgba(124, 58, 237, 0.35);
-            flex-shrink: 0;
-            transition: var(--transition);
-        }
-
-        .app-logo:hover {
-            transform: scale(1.05) rotate(-5deg);
-        }
-
-        .title-wrapper h1 {
-            font-size: 2rem;
-            font-weight: 800;
-            color: #0f172a;
-            letter-spacing: -0.5px;
-            line-height: 1.2;
-        }
-
-        .title-wrapper h1 span {
-            background: var(--gradient-main);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .title-wrapper .subtitle {
-            font-size: 0.85rem;
-            color: #64748b;
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 2px;
-        }
-
-        .title-wrapper .subtitle i {
-            color: var(--primary);
-            font-size: 0.7rem;
-        }
-
-        .offline-badge {
-            background: #22c55e;
-            color: white;
-            font-size: 0.65rem;
-            padding: 4px 14px;
-            border-radius: 30px;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-weight: 700;
-            letter-spacing: 0.3px;
-            margin-right: 6px;
-            box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
-        }
-
-        .header-stats {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 0.95rem;
-            color: #475569;
-            background: #f8fafc;
-            padding: 10px 22px;
-            border-radius: 60px;
-            border: 1px solid #e2e8f0;
-            transition: var(--transition);
-        }
-
-        .header-stats:hover {
-            border-color: var(--primary-light);
-            box-shadow: 0 4px 16px rgba(124, 58, 237, 0.08);
-        }
-
-        .header-stats .count {
-            font-weight: 700;
-            color: #0f172a;
-            font-size: 1.2rem;
-            background: var(--gradient-main);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .header-stats .count-label {
-            font-weight: 400;
-            color: #94a3b8;
-        }
-
-        .sub-head {
-            text-align: center;
-            color: #64748b;
-            margin: 16px 0 32px;
-            font-size: 1rem;
-            padding: 8px 0 16px;
-            border-bottom: 2px solid #e2e8f0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .sub-head i {
-            color: var(--primary);
-        }
-
-        .sub-head .highlight {
-            color: var(--primary);
-            font-weight: 600;
-        }
-
-        /* ===== Search ===== */
-        .search-wrap {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 36px;
-        }
-
-        .search-wrapper {
-            position: relative;
-            width: 100%;
-            max-width: 640px;
-        }
-
-        .search-box {
-            width: 100%;
-            padding: 18px 60px 18px 28px;
-            font-size: 1.05rem;
-            border: 2px solid #e2e8f0;
-            border-radius: 60px;
-            background: white;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-            transition: var(--transition);
-            outline: none;
-            font-family: inherit;
-            text-align: right;
-        }
-
-        .search-box:focus {
-            border-color: var(--primary);
-            box-shadow: 0 8px 40px rgba(124, 58, 237, 0.12);
-            transform: translateY(-2px);
-        }
-
-        .search-box::placeholder {
-            color: #94a3b8;
-            font-weight: 400;
-        }
-
-        .search-icon {
-            position: absolute;
-            right: 24px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #94a3b8;
-            font-size: 1.2rem;
-            pointer-events: none;
-            transition: var(--transition);
-        }
-
-        .search-box:focus ~ .search-icon {
-            color: var(--primary);
-        }
-
-        .search-clear {
-            position: absolute;
-            left: 20px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #94a3b8;
-            font-size: 0.9rem;
-            cursor: pointer;
-            display: none;
-            background: #f1f5f9;
-            border-radius: 50%;
-            width: 32px;
-            height: 32px;
-            align-items: center;
-            justify-content: center;
-            transition: var(--transition);
-        }
-
-        .search-clear:hover {
-            background: #e2e8f0;
-            color: #0f172a;
-        }
-
-        .search-clear.visible {
-            display: flex;
-        }
-
-        /* ===== Action Bar ===== */
-        .action-bar {
-            display: flex;
-            justify-content: flex-end;
-            margin-bottom: 20px;
-            gap: 12px;
-        }
-
-        .btn-clear-cache {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            padding: 12px 28px;
-            border-radius: 60px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: #475569;
-            cursor: pointer;
-            transition: var(--transition);
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            font-family: inherit;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
-        }
-
-        .btn-clear-cache i {
-            color: var(--primary);
-            font-size: 1rem;
-            transition: var(--transition);
-        }
-
-        .btn-clear-cache:hover {
-            background: #f1f5f9;
-            border-color: var(--primary);
-            color: #0f172a;
-            box-shadow: 0 8px 24px rgba(124, 58, 237, 0.1);
-            transform: translateY(-2px);
-        }
-
-        .btn-clear-cache:active {
-            transform: scale(0.97);
-        }
-
-        /* ===== Toast ===== */
-        .toast-message {
-            background: #0f172a;
-            color: white;
-            padding: 14px 32px;
-            border-radius: 60px;
-            font-size: 0.95rem;
-            font-weight: 500;
-            display: inline-flex;
-            align-items: center;
-            gap: 14px;
-            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.25);
-            position: fixed;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%) translateY(100px);
-            opacity: 0;
-            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-            z-index: 999;
-            pointer-events: none;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(10px);
-        }
-
-        .toast-message.show {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-        }
-
-        .toast-message i {
-            color: #4ade80;
-            font-size: 1.3rem;
-        }
-
-        /* ===== Products Grid ===== */
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 24px;
-        }
-
-        .product-card {
-            background: white;
-            border-radius: var(--radius-lg);
-            padding: 22px 22px 18px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-            transition: var(--transition);
-            border: 1px solid #eef2f6;
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .product-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            right: 0;
-            width: 4px;
-            height: 100%;
-            background: var(--gradient-main);
-            border-radius: 0 4px 4px 0;
-            transition: var(--transition);
-        }
-
-        .product-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 20px 50px rgba(124, 58, 237, 0.08);
-            border-color: #c4b5fd;
-        }
-
-        .product-card:hover::before {
-            width: 6px;
-        }
-
-        .product-id {
-            font-size: 0.7rem;
-            color: #94a3b8;
-            background: #f1f5f9;
-            padding: 2px 14px;
-            border-radius: 30px;
-            align-self: flex-start;
-            margin-bottom: 8px;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-        }
-
-        .product-name {
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: #0f172a;
-            margin-bottom: 8px;
-            line-height: 1.5;
-            min-height: 3.2rem;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .product-name i {
-            color: var(--primary);
-            width: 1.8rem;
-            font-size: 1.1rem;
-            text-align: center;
-            flex-shrink: 0;
-        }
-
-        .product-details {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px 12px;
-            margin-top: 4px;
-            font-size: 0.85rem;
-            color: #475569;
-        }
-
-        .product-details span {
-            background: #f8fafc;
-            padding: 4px 14px;
-            border-radius: 30px;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            transition: var(--transition);
-        }
-
-        .product-details span:hover {
-            background: #f1f5f9;
-        }
-
-        .product-details .qty {
-            color: var(--primary);
-            font-weight: 600;
-        }
-
-        .product-price-wrapper {
-            display: flex;
-            align-items: baseline;
-            flex-wrap: wrap;
-            gap: 8px 12px;
-            margin-top: 12px;
-            padding-top: 12px;
-            border-top: 2px dashed #f1f5f9;
-        }
-
-        .price-label {
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: #64748b;
-            background: #f1f5f9;
-            padding: 4px 16px;
-            border-radius: 30px;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .price-label i {
-            font-size: 0.7rem;
-            color: var(--primary);
-        }
-
-        .product-price {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: white;
-            background: var(--gradient-main);
-            display: inline-block;
-            padding: 4px 22px;
-            border-radius: 60px;
-            letter-spacing: 0.5px;
-            box-shadow: 0 4px 16px rgba(124, 58, 237, 0.25);
-            transition: var(--transition);
-        }
-
-        .product-card:hover .product-price {
-            box-shadow: 0 8px 28px rgba(124, 58, 237, 0.35);
-            transform: scale(1.02);
-        }
-
-        /* ===== No Result ===== */
-        .no-result {
-            grid-column: 1 / -1;
-            text-align: center;
-            font-size: 1.3rem;
-            color: #64748b;
-            padding: 80px 20px;
-            background: white;
-            border-radius: var(--radius-xl);
-            border: 2px dashed #e2e8f0;
-        }
-
-        .no-result i {
-            font-size: 3rem;
-            color: var(--primary-light);
-            margin-bottom: 16px;
-            display: block;
-        }
-
-        /* ===== Footer ===== */
-        .footer {
-            margin-top: 50px;
-            padding: 32px 20px 24px;
-            text-align: center;
-            border-top: 2px solid #eef2f6;
-            background: white;
-            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-            box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.02);
-        }
-
-        .footer-content {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .footer-divider {
-            width: 80px;
-            height: 4px;
-            background: var(--gradient-main);
-            border-radius: 10px;
-            margin: 4px auto;
-        }
-
-        .footer-brand {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: #0f172a;
-        }
-
-        .footer-brand .signature-icon {
-            background: var(--gradient-main);
-            color: white;
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.2rem;
-            box-shadow: 0 8px 24px rgba(124, 58, 237, 0.25);
-            transition: var(--transition);
-        }
-
-        .footer-brand .signature-icon:hover {
-            transform: rotate(10deg) scale(1.05);
-        }
-
-        .footer-brand .name {
-            background: var(--gradient-main);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            font-weight: 800;
-        }
-
-        .footer-sub {
-            font-size: 0.85rem;
-            color: #94a3b8;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .footer-sub i {
-            color: var(--primary-light);
-        }
-
-        .stats {
-            text-align: center;
-            color: #94a3b8;
-            font-size: 0.85rem;
-            margin-top: 20px;
-            padding: 14px;
-            background: rgba(255, 255, 255, 0.6);
-            border-radius: var(--radius-lg);
-            backdrop-filter: blur(10px);
-        }
-
-        .stats i {
-            color: var(--primary-light);
-        }
-
-        /* ===== Scrollbar ===== */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: #f1f5f9;
-            border-radius: 10px;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: var(--gradient-main);
-            border-radius: 10px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--primary-dark);
-        }
-
-        /* ===== Responsive ===== */
-        @media (max-width: 768px) {
-            body {
-                padding: 16px;
-            }
-
-            .app-header {
-                flex-direction: column;
-                align-items: stretch;
-                padding: 20px 20px;
-                gap: 16px;
-                border-radius: var(--radius-lg);
-            }
-
-            .logo-section {
-                justify-content: center;
-            }
-
-            .app-logo {
-                width: 52px;
-                height: 52px;
-                font-size: 1.5rem;
-                border-radius: var(--radius-md);
-            }
-
-            .title-wrapper h1 {
-                font-size: 1.5rem;
-            }
-
-            .title-wrapper .subtitle {
-                font-size: 0.75rem;
-            }
-
-            .header-stats {
-                justify-content: center;
-                font-size: 0.85rem;
-                padding: 8px 16px;
-            }
-
-            .products-grid {
-                grid-template-columns: 1fr 1fr;
-                gap: 16px;
-            }
-
-            .product-card {
-                padding: 16px 14px;
-            }
-
-            .product-name {
-                font-size: 0.95rem;
-                min-height: 2.8rem;
-            }
-
-            .product-price {
-                font-size: 1.2rem;
-                padding: 3px 16px;
-            }
-
-            .product-details {
-                font-size: 0.75rem;
-            }
-
-            .action-bar {
-                justify-content: center;
-            }
-
-            .sub-head {
-                font-size: 0.9rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .products-grid {
-                grid-template-columns: 1fr;
-                gap: 14px;
-            }
-
-            .app-logo {
-                width: 44px;
-                height: 44px;
-                font-size: 1.2rem;
-            }
-
-            .title-wrapper h1 {
-                font-size: 1.2rem;
-            }
-
-            .search-box {
-                padding: 14px 50px 14px 20px;
-                font-size: 0.95rem;
-            }
-
-            .product-price {
-                font-size: 1rem;
-                padding: 2px 14px;
-            }
-
-            .footer-brand {
-                font-size: 0.9rem;
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>برنامج سيرش | SEARCH & تخبيط — البحث مستمر خلف الواقع</title>
+  <meta name="theme-color" content="#040b14" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #040b14;
+      --bg-panel: #081527;
+      --bg-card: rgba(11, 28, 46, 0.82);
+      --cyan: #00e5ff;
+      --cyan-soft: #38bdf8;
+      --gold: #fbbf24;
+      --green: #22c55e;
+      --text-main: #f0f9ff;
+      --text-muted: #94a3b8;
+      --border-glow: rgba(0, 229, 255, 0.35);
+      --shadow-neon: 0 0 18px rgba(0, 229, 255, 0.28);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      background: var(--bg-deep);
+      color: var(--text-main);
+      font-family: 'Cairo', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* خلفية الشبكة السيبرانية */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 80% 15%, rgba(0, 229, 255, 0.12), transparent 40%),
+        radial-gradient(circle at 15% 85%, rgba(251, 191, 36, 0.07), transparent 35%),
+        linear-gradient(rgba(0, 229, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ================= شاشة الإنترو الهولوجرامية ================= */
+    #introOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at center, #0a1f38 0%, #030811 75%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    #introOverlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .portal-ring {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    .portal-ring::before, .portal-ring::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px dashed var(--cyan);
+      box-shadow: 0 0 25px var(--cyan), inset 0 0 25px var(--cyan);
+      animation: spinPortal 12s linear infinite;
+    }
+    .portal-ring::after {
+      inset: 18px;
+      border: 2px solid var(--gold);
+      border-top-color: transparent;
+      border-bottom-color: transparent;
+      animation: spinPortalReverse 8s linear infinite;
+    }
+    .portal-core {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,229,255,0.45), rgba(4,11,20,0.95));
+      border: 2px solid var(--cyan);
+      box-shadow: 0 0 40px rgba(0,229,255,0.65);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px;
+      animation: pulseCore 2.4s ease-in-out infinite;
+    }
+    .portal-core .brand-ar { font-weight: 900; font-size: 1.15rem; color: #fff; }
+    .portal-core .brand-en { font-family: 'Orbitron', sans-serif; font-size: 0.8rem; color: var(--cyan); letter-spacing: 2px; }
+    .portal-core .brand-gold { font-size: 0.7rem; color: var(--gold); font-weight: 700; }
+
+    .intro-title { font-size: 1.5rem; font-weight: 900; margin-bottom: 8px; text-align: center; }
+    .intro-sub { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 26px; text-align: center; max-width: 90%; }
+    .intro-actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+
+    .btn-sci {
+      background: linear-gradient(135deg, rgba(0,229,255,0.25), rgba(0,229,255,0.08));
+      border: 1px solid var(--cyan);
+      color: #fff;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-neon);
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-sci:hover, .btn-sci:focus-visible {
+      background: var(--cyan);
+      color: #03101c;
+      box-shadow: 0 0 28px var(--cyan);
+      transform: translateY(-2px);
+      outline: none;
+    }
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--text-muted);
+    }
+    .btn-ghost:hover { border-color: var(--cyan); color: #fff; background: rgba(0,229,255,0.1); }
+
+    @keyframes spinPortal { to { transform: rotate(360deg); } }
+    @keyframes spinPortalReverse { to { transform: rotate(-360deg); } }
+    @keyframes pulseCore {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 35px rgba(0,229,255,0.55); }
+      50% { transform: scale(1.06); box-shadow: 0 0 55px rgba(0,229,255,0.9); }
+    }
+
+    /* ================= هيكل التطبيق متعدد الأجهزة ================= */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      grid-template-rows: 68px 1fr 36px;
+      grid-template-areas:
+        "sidebar topbar"
+        "sidebar main"
+        "sidebar statusbar";
+      min-height: 100vh;
+    }
+
+    /* الشريط العلوي (Desktop) */
+    .topbar {
+      grid-area: topbar;
+      background: rgba(8, 21, 39, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-glow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--border-glow);
+      color: var(--cyan);
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo-mini {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid var(--cyan);
+      box-shadow: var(--shadow-neon);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(0,229,255,0.3), #061426);
+      font-weight: 900;
+      color: var(--gold);
+      font-size: 0.75rem;
+    }
+    .brand-text h1 { font-size: 1.05rem; font-weight: 900; line-height: 1.1; }
+    .brand-text span { font-family: 'Orbitron', sans-serif; font-size: 0.7rem; color: var(--cyan); letter-spacing: 1.5px; }
+
+    .top-search {
+      flex: 1;
+      max-width: 440px;
+      position: relative;
+    }
+    .top-search input {
+      width: 100%;
+      background: rgba(4, 11, 20, 0.85);
+      border: 1px solid var(--border-glow);
+      border-radius: 12px;
+      padding: 10px 42px 10px 16px;
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: 0.25s;
+    }
+    .top-search input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 14px rgba(0,229,255,0.35);
+    }
+    .top-search .search-icon {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--cyan);
+      pointer-events: none;
+    }
+
+    .top-status {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 50px;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: var(--green);
+      font-weight: 700;
+      font-size: 0.75rem;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      animation: blink 1.4s infinite;
+    }
+    @keyframes blink { 50% { opacity: 0.35; } }
+
+    /* السايدبار الجانبي */
+    .sidebar {
+      grid-area: sidebar;
+      background: rgba(6, 16, 30, 0.94);
+      border-left: 1px solid var(--border-glow);
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 60;
+      transition: transform 0.3s ease;
+    }
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 10px 16px;
+      border-bottom: 1px solid rgba(0,229,255,0.2);
+      margin-bottom: 6px;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      background: transparent;
+      width: 100%;
+      text-align: right;
+      font-family: 'Cairo', sans-serif;
+    }
+    .nav-item:hover, .nav-item.active, .nav-item.tv-focus {
+      color: #fff;
+      background: linear-gradient(90deg, rgba(0,229,255,0.22), rgba(0,229,255,0.04));
+      border-color: var(--cyan);
+      box-shadow: inset 0 0 12px rgba(0,229,255,0.2);
+    }
+    .nav-item .icon { font-size: 1.15rem; width: 24px; text-align: center; }
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid rgba(0,229,255,0.18);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* المحتوى الرئيسي */
+    .main-content {
+      grid-area: main;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* شريط الحالة السفلي (Desktop Telemetry Bar) */
+    .statusbar {
+      grid-area: statusbar;
+      background: #030912;
+      border-top: 1px solid rgba(0,229,255,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-family: 'Orbitron', 'Cairo', sans-serif;
+    }
+    .statusbar span.gold { color: var(--gold); }
+    .statusbar span.cyan { color: var(--cyan); }
+
+    /* ================= مكونات الصفحة الرئيسية ================= */
+    .hero-banner {
+      position: relative;
+      border-radius: 20px;
+      padding: 26px 28px;
+      background:
+        linear-gradient(105deg, rgba(7, 20, 38, 0.95) 0%, rgba(7, 28, 52, 0.82) 60%, rgba(0, 229, 255, 0.15) 100%),
+        url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1400&q=80') center/cover;
+      border: 1px solid var(--cyan);
+      box-shadow: 0 0 30px rgba(0, 229, 255, 0.2), inset 0 0 30px rgba(0, 229, 255, 0.08);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .hero-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(0deg, rgba(0,229,255,0.03) 0 1px, transparent 1px 4px);
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 50px;
+      background: rgba(251, 191, 36, 0.15);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .hero-banner h2 {
+      font-size: 2rem;
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 10px;
+      text-shadow: 0 0 18px rgba(0,229,255,0.45);
+    }
+    .hero-banner p {
+      color: #cbd5e1;
+      font-size: 0.98rem;
+      margin-bottom: 18px;
+      max-width: 560px;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-emblem {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(4, 13, 25, 0.78);
+      border: 1px solid rgba(0,229,255,0.45);
+      box-shadow: inset 0 0 22px rgba(0,229,255,0.18);
+      text-align: center;
+    }
+    .hero-emblem .eagle-icon {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      border: 2px solid var(--cyan);
+      box-shadow: 0 0 24px rgba(0,229,255,0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      background: radial-gradient(circle, rgba(0,229,255,0.25), #051322);
+    }
+    .hero-emblem .emblem-label {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      color: var(--cyan);
+      letter-spacing: 2px;
+      font-size: 0.9rem;
+    }
+    .hero-emblem .emblem-sub {
+      font-size: 0.8rem;
+      color: var(--gold);
+      margin-top: 4px;
+    }
+
+    /* شريط "البحث مستمر خلف الواقع" */
+    .continuous-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 22px;
+      border-radius: 16px;
+      background: linear-gradient(90deg, rgba(0,229,255,0.14), rgba(8,21,39,0.88));
+      border: 1px solid rgba(0,229,255,0.35);
+    }
+    .continuous-strip h3 { font-size: 1.1rem; font-weight: 800; color: #fff; }
+    .holo-pedestal {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 2px solid var(--cyan);
+      box-shadow: 0 0 20px var(--cyan), inset 0 0 14px var(--cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      animation: pulseCore 2.6s infinite;
+    }
+
+    /* عناوين الأقسام */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .section-header h3 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-header h3::before {
+      content: "";
+      width: 5px;
+      height: 22px;
+      border-radius: 4px;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+    }
+    .section-header .link-btn {
+      background: none;
+      border: none;
+      color: var(--cyan);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    /* شبكة الفئات */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 18px;
+    }
+    .cat-card {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--bg-card);
+      border: 1px solid rgba(0,229,255,0.28);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+    .cat-card:hover, .cat-card.tv-focus {
+      transform: translateY(-5px);
+      border-color: var(--cyan);
+      box-shadow: 0 0 24px rgba(0,229,255,0.38);
+      outline: none;
+    }
+    .cat-thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: linear-gradient(135deg, #071a30, #0f2d4a);
+    }
+    .cat-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .cat-card:hover .cat-thumb-wrap img { transform: scale(1.06); }
+    .cat-play-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(4,11,20,0.85), transparent 60%);
+      display: flex;
+      align-items: flex-end;
+      padding: 10px 12px;
+      justify-content: space-between;
+    }
+    .cat-yt-pill {
+      background: rgba(0,229,255,0.22);
+      border: 1px solid var(--cyan);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 3px 10px;
+      border-radius: 50px;
+      font-weight: 700;
+    }
+    .cat-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .cat-body h4 { font-size: 1.05rem; font-weight: 800; color: #fff; }
+    .cat-body p { font-size: 0.84rem; color: var(--text-muted); line-height: 1.5; flex: 1; }
+    .hashtags-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .hashtag {
+      font-size: 0.72rem;
+      color: var(--cyan-soft);
+      background: rgba(0,229,255,0.1);
+      border: 1px solid rgba(0,229,255,0.25);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .cat-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid rgba(0,229,255,0.15);
+      font-size: 0.8rem;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    /* شبكة المشاريع التفاعلية */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .proj-card {
+      border-radius: 16px;
+      background: var(--bg-card);
+      border: 1px solid rgba(0,229,255,0.22);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+    .proj-card:hover, .proj-card.tv-focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 20px rgba(251,191,36,0.25);
+      transform: translateY(-3px);
+    }
+    .proj-card .proj-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--cyan);
+    }
+    .proj-card h4 { font-size: 1rem; font-weight: 800; }
+    .proj-card p { font-size: 0.82rem; color: var(--text-muted); }
+    .progress-bar {
+      height: 6px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+    }
+    .progress-bar span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--gold));
+      border-radius: 6px;
+    }
+
+    /* ================= مشغل اليوتيوب المدمج (Cinema Modal) ================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(2, 7, 14, 0.88);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.3s ease;
+    }
+    .modal-overlay.open { opacity: 1; visibility: visible; }
+    .cinema-modal {
+      width: 100%;
+      max-width: 960px;
+      background: #071324;
+      border: 1px solid var(--cyan);
+      border-radius: 20px;
+      box-shadow: 0 0 40px rgba(0,229,255,0.35);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .cinema-header {
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(0,229,255,0.25);
+      background: rgba(0,229,255,0.06);
+    }
+    .cinema-header h4 { font-size: 1.05rem; font-weight: 800; color: #fff; }
+    .close-btn {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .close-btn:hover { background: #ef4444; border-color: #ef4444; }
+    .video-frame-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+    .video-frame-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .cinema-footer {
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= شريط التنقل السفلي للهاتف ================= */
+    .mobile-bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      height: 64px;
+      background: rgba(6, 16, 30, 0.96);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-glow);
+      z-index: 100;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 8px;
+    }
+    .mob-nav-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 10px;
+    }
+    .mob-nav-btn.active { color: var(--cyan); text-shadow: 0 0 8px var(--cyan); }
+    .mob-nav-btn .mob-icon { font-size: 1.2rem; }
+    .mob-search-center {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,229,255,0.45), #071b30);
+      border: 2px solid var(--cyan);
+      box-shadow: 0 0 18px var(--cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      transform: translateY(-12px);
+      color: #fff;
+      cursor: pointer;
+    }
+
+    /* ================= استجابة الشاشات (Mobile & Smart TV) ================= */
+    @media (max-width: 960px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+        grid-template-rows: 62px 1fr 64px;
+        grid-template-areas:
+          "topbar"
+          "main"
+          "mobnav";
+      }
+      .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        right: 0;
+        width: 270px;
+        transform: translateX(100%);
+        box-shadow: -10px 0 30px rgba(0,0,0,0.7);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .mobile-menu-btn { display: flex; align-items: center; justify-content: center; }
+      .statusbar { display: none; }
+      .mobile-bottom-nav {
+        display: flex;
+        grid-area: mobnav;
+      }
+      .top-status { display: none; }
+      .hero-banner { grid-template-columns: 1fr; padding: 20px; }
+      .hero-banner h2 { font-size: 1.45rem; }
+      .main-content { padding: 14px 14px 84px; }
+    }
+
+    /* وضع التلفزيون الذكي (Smart TV 10-Foot UI) */
+    @media (min-width: 1600px), (min-resolution: 1920dpi) {
+      body.tv-mode .hero-banner h2 { font-size: 2.6rem; }
+      body.tv-mode .cat-card, body.tv-mode .proj-card { border-width: 2px; }
+      .tv-focus {
+        outline: 4px solid var(--cyan) !important;
+        outline-offset: 4px;
+        box-shadow: 0 0 35px var(--cyan) !important;
+        transform: scale(1.03);
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <div class="container">
-
-        <!-- ===== Header ===== -->
-        <div class="app-header">
-            <div class="logo-section">
-                <div class="app-logo">
-                    <i class="fas fa-star"></i>
-                </div>
-                <div class="title-wrapper">
-                    <h1>
-                        قائمة <span>أسعار</span>
-                        <span class="offline-badge">
-                            <i class="fas fa-wifi"></i> Offline
-                        </span>
-                    </h1>
-                    <div class="subtitle">
-                        <i class="fas fa-circle-check"></i>
-                        منتجات <span style="font-weight:600; color:#0f172a;">شعلان</span>
-                        <i class="fas fa-circle-check"></i>
-                    </div>
-                </div>
-            </div>
-            <div class="header-stats">
-                <i class="fas fa-boxes" style="color: var(--primary);"></i>
-                <span class="count-label">عدد المنتجات حتى الأن</span>
-                <span class="count" id="productCount">0</span>
-            </div>
-        </div>
-
-        <div class="sub-head">
-            <i class="fas fa-store-alt"></i>
-            جميع المنتجات محدثة — <span class="highlight">سعر البيع للمستهلك</span>
-            <i class="fas fa-tag"></i>
-        </div>
-
-        <!-- ===== Search + Clear Cache ===== -->
-        <div class="search-wrap">
-            <div class="search-wrapper">
-                <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن منتج بالاسم أو الرقم ..." autofocus>
-                <i class="fas fa-search search-icon"></i>
-                <span class="search-clear" id="clearSearch" title="مسح البحث">
-                    <i class="fas fa-times"></i>
-                </span>
-            </div>
-        </div>
-
-        <div class="action-bar">
-            <button class="btn-clear-cache" id="clearCacheBtn">
-                <i class="fas fa-rotate-right"></i>
-                تحديث البيانات
-            </button>
-        </div>
-
-        <!-- ===== Products Grid ===== -->
-        <div class="products-grid" id="productGrid">
-            <!-- يتم الملء بواسطة JavaScript -->
-        </div>
-
-        <div class="stats">
-            <i class="fas fa-database"></i>
-            تم تحميل <span id="statsTotal">0</span> منتج — يعمل بدون اتصال بالإنترنت
-        </div>
+  <!-- ================= 1. شاشة الإنترو الهولوجرامية ================= -->
+  <div id="introOverlay" role="dialog" aria-label="شاشة البداية">
+    <div class="portal-ring">
+      <div class="portal-core">
+        <div class="brand-ar">برنامج سيرش</div>
+        <div class="brand-en">SEARCH</div>
+        <div class="brand-gold">تخبيط • T5BEET</div>
+      </div>
     </div>
-
-    <!-- ===== Toast ===== -->
-    <div class="toast-message" id="toastMessage">
-        <i class="fas fa-check-circle"></i>
-        <span id="toastText">تم التحديث بنجاح</span>
+    <div class="intro-title">بوابة الاستكشاف الرقمية</div>
+    <div class="intro-sub">البحث مستمر خلف الواقع — استكشف الفئات، شغّل قوائم التشغيل، وتفاعل مع المشاريع الهولوجرامية</div>
+    <div class="intro-actions">
+      <button class="btn-sci" id="startExploreBtn">🚀 ابدأ الاستكشاف</button>
+      <button class="btn-ghost btn-sci" id="skipIntroBtn">تخطي تلقائي (5 ثوانٍ)</button>
     </div>
+  </div>
 
-    <!-- ===== Footer ===== -->
-    <div class="footer">
-        <div class="footer-content">
-            <div class="footer-divider"></div>
-            <div class="footer-brand">
-                <span class="signature-icon">
-                    <i class="fas fa-crown"></i>
-                </span>
-                <span>
-                    تم إنشاء هذه الصفحة بواسطة <span class="name">مصطفى علوان</span>
-                </span>
-                <span style="color:#94a3b8; font-weight:400; font-size:0.9rem;">
-                    <i class="fas fa-heart" style="color:#ef4444; font-size:0.8rem;"></i>
-                </span>
-            </div>
-            <div class="footer-sub">
-                <i class="fas fa-calendar-alt"></i>
-                <span id="currentYear"></span>
-                <span>•</span>
-                <i class="fas fa-mobile-alt"></i>
-                <span>تطبيق يعمل بدون إنترنت</span>
-                <span>•</span>
-                <i class="fas fa-shield-alt"></i>
-                <span>جميع الحقوق محفوظة</span>
-            </div>
+  <!-- ================= 2. هيكل التطبيق متعدد الأجهزة ================= -->
+  <div class="app-shell">
+
+    <!-- السايدبار الجانبي (Desktop / Drawer on Mobile) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo-mini">SEARCH</div>
+        <div class="brand-text">
+          <h1>برنامج سيرش</h1>
+          <span>SEARCH & T5BEET HUD</span>
         </div>
+      </div>
+
+      <button class="nav-item active" data-nav="home">
+        <span class="icon">🏠</span> الرئيسية
+      </button>
+      <button class="nav-item" data-nav="categories">
+        <span class="icon">🗂️</span> الفئات وقوائم التشغيل
+      </button>
+      <button class="nav-item" data-nav="projects">
+        <span class="icon">🔮</span> المشاريع التفاعلية
+      </button>
+      <button class="nav-item" data-nav="live">
+        <span class="icon">📡</span> البث المباشر والتحقيقات
+      </button>
+      <button class="nav-item" data-nav="admin">
+        <span class="icon">⚙️</span> لوحة التحكم (Admin)
+      </button>
+
+      <div class="sidebar-footer">
+        <div>الإصدار: v3.4.1 Sci-Fi HUD</div>
+        <div style="color: var(--cyan); margin-top:4px;">Firebase: content-data-aa8e6</div>
+      </div>
+    </aside>
+
+    <!-- الشريط العلوي -->
+    <header class="topbar">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="القائمة">☰</button>
+        <div class="brand-header">
+          <div class="brand-logo-mini">🔍</div>
+          <div class="brand-text">
+            <h1>برنامج سيرش</h1>
+            <span>SEARCH • T5BEET</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="top-search">
+        <input type="text" id="globalSearchInput" placeholder="ابحث في القضايا والمشاريع والفئات... (Ctrl+K)" />
+        <span class="search-icon">🔍</span>
+      </div>
+
+      <div class="top-status">
+        <span class="live-badge"><span class="live-dot"></span> Live Telemetry</span>
+        <span>5G | 14ms</span>
+      </div>
+    </header>
+
+    <!-- المحتوى الرئيسي (الصفحة الرئيسية) -->
+    <main class="main-content">
+
+      <!-- البانر الرئيسي -->
+      <section class="hero-banner" id="homeHero">
+        <div>
+          <div class="hero-tag">✨ تخبيط • T5BEET — وراء كل خبطة قصة ومعلومة وفكرة</div>
+          <h2>أسرار الهرم الأكبر والممر الغامض.. البحث مستمر خلف الواقع</h2>
+          <p>منصة تفاعلية تجمع بين التحقيقات الاستقصائية، قوائم تشغيل الفيديو المدمجة، والمشاريع الهولوجرامية بتقنيات المسح الحديثة.</p>
+          <div class="hero-actions">
+            <button class="btn-sci" id="watchFeaturedBtn">▶ شاهد الآن</button>
+            <button class="btn-ghost btn-sci" id="goCategoriesBtn">استكشف الفئات</button>
+          </div>
+        </div>
+        <div class="hero-emblem">
+          <div class="eagle-icon">🦅</div>
+          <div class="emblem-label">T5BEET</div>
+          <div class="emblem-sub">تحقيق • تحليل • معرفة</div>
+        </div>
+      </section>
+
+      <!-- شريط البحث المستمر -->
+      <section class="continuous-strip">
+        <div>
+          <h3>البحث مستمر خلف الواقع</h3>
+          <p style="font-size:0.82rem; color:var(--text-muted);">اختر أي فئة بالأسفل لتشغيل قائمة تشغيل YouTube الخاصة بها مباشرة داخل المنصة.</p>
+        </div>
+        <div class="holo-pedestal">🌐</div>
+      </section>
+
+      <!-- قسم الفئات الرئيسية -->
+      <section id="categoriesSection">
+        <div class="section-header">
+          <h3>الفئات وقوائم التشغيل</h3>
+          <button class="link-btn" id="reloadDataBtn">🔄 تحديث من Firebase</button>
+        </div>
+        <div class="categories-grid" id="categoriesGrid">
+          <!-- يتم توليد البطاقات ديناميكياً من Firestore + الفئات الأربع المبدئية -->
+        </div>
+      </section>
+
+      <!-- قسم المشاريع التفاعلية -->
+      <section id="projectsSection">
+        <div class="section-header">
+          <h3>المشاريع التفاعلية والهولوجرام</h3>
+          <span style="font-size:0.8rem; color:var(--cyan);">تحديث حي من Firestore</span>
+        </div>
+        <div class="projects-grid" id="projectsGrid">
+          <!-- بطاقات المشاريع التفاعلية -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- شريط الحالة السفلي (Desktop) -->
+    <footer class="statusbar">
+      <div>● متصل بقاعدة بيانات Firebase — <span class="cyan">content-data-aa8e6</span></div>
+      <div>F1 مسح شامل | F2 تنمية البيانات | F3 قاعدة البيانات | Esc إغلاق</div>
+      <div class="gold">v3.4.1 — البحث مستمر خلف الواقع</div>
+    </footer>
+
+    <!-- شريط التنقل السفلي (Mobile) -->
+    <nav class="mobile-bottom-nav">
+      <button class="mob-nav-btn active" data-nav="home">
+        <span class="mob-icon">🏠</span> الرئيسية
+      </button>
+      <button class="mob-nav-btn" data-nav="categories">
+        <span class="mob-icon">🗂️</span> الفئات
+      </button>
+      <button class="mob-search-center" id="mobileCenterSearch" aria-label="بحث">🔍</button>
+      <button class="mob-nav-btn" data-nav="projects">
+        <span class="mob-icon">🔮</span> تفاعلي
+      </button>
+      <button class="mob-nav-btn" data-nav="admin">
+        <span class="mob-icon">👤</span> حسابي
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- ================= 3. نافذة مشغل اليوتيوب المدمج ================= -->
+  <div class="modal-overlay" id="playerModal" role="dialog" aria-modal="true">
+    <div class="cinema-modal">
+      <div class="cinema-header">
+        <h4 id="playerModalTitle">قائمة التشغيل</h4>
+        <button class="close-btn" id="closePlayerBtn" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="video-frame-wrap">
+        <iframe id="ytPlayerIframe" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="cinema-footer">
+        <span id="playerModalHashtags">#سيرش</span>
+        <span>مشغل يوتيوب المدمج — ESC للإغلاق</span>
+      </div>
     </div>
+  </div>
 
-    <script>
-        // ================================================================
-        //  البيانات (جميع المنتجات - 220 منتج)
-        // ================================================================
-        const products = [
-            { id: 1, name: "اوكسي اوتوماتيك كيلو ٢.٥", qty: 2, wholesale: 188, retail: "٢٠٠ - ٢١٠" },
-            { id: 2, name: "اوكسي اوتوماتيك ٢.٥ كيلو + ٤٠٠ جم", qty: 2, wholesale: 205, retail: "٢٣٠" },
-            { id: 3, name: "برسيل اوتوماتيك كيلو ٢.٥", qty: 2, wholesale: 192, retail: "٢١٠" },
-            { id: 4, name: "اريال اوتوماتيك ٢.٥ كيلو", qty: 2, wholesale: 215, retail: "٢٤٠" },
-            { id: 5, name: "تايد اوتوماتيك كيلو ٢.٥", qty: 2, wholesale: 180, retail: "١٩٥" },
-            { id: 6, name: "باهي اوتوماتيك كيلو ٢.٥ + ٣٠٠ جم", qty: 1, wholesale: 160, retail: "١٧٥" },
-            { id: 7, name: " عرض صابون ديتول - ١٦٥ جم ٤ صابونة", qty: 4, wholesale: 150, retail: "٤٠ - ٤٢" },
-            { id: 8, name: "عرض صابون ديتول ١١٠ جم - ٤ صابونة", qty: 2, wholesale: 107, retail: "٣٠" },
-            { id: 9, name: "بالة مناديل بابيا سحب ٥٠٠ منديل", qty: 1, wholesale: 560, retail: "٣٥" },
-            { id: 10, name: "بالة مناديل قطونيل سحب ٥٢٥ منديل", qty: 1, wholesale: 385, retail: "٢٥" },
-            { id: 11, name: "بالة مناديل فاميليا سحب ٥٠٠ منديل", qty: 1, wholesale: 475, retail: "٣٠" },
-            { id: 12, name: "بالة فاميليا رول ٦ مطبخ اخضر", qty: 1, wholesale: 260, retail: "٧٠ - ٧٥" },
-            { id: 13, name: "بالة فاميليا ٦ رول مطبخ ازرق", qty: 1, wholesale: 230, retail: "٦٥" },
-            { id: 14, name: "بالة فاين ٦ رول مطبخ اخضر", qty: 1, wholesale: 255, retail: " ٧٠" },
-            { id: 15, name: "بالة زينة ٦ رول مطبخ", qty: 1, wholesale: 245, retail: "٦٥" },
-            { id: 16, name: "بالة فاين دويتو تواليت", qty: 1, wholesale: 350, retail: "٧٠" },
-            { id: 17, name: "بالة فاين تواليت ۲ رول", qty: 1, wholesale: 195, retail: "٢٥ - ٣٠" },
-            { id: 18, name: "اريال اوتوماتيك كيلو ٩", qty: 1, wholesale: 530, retail: "٥٥٠" },
-            { id: 19, name: "اوكسي اوتوماتيك كيلو ٩", qty: 1, wholesale: 515, retail: "٥٣٠" },
-            { id: 20, name: "باهي اوتوماتيك كيلو ٩", qty: 1, wholesale: 465, retail: "٤٨٠" },
-            { id: 21, name: "تايد اوتوماتيك كيلو ٩", qty: 1, wholesale: 475, retail: "٤٩٠" },
-            { id: 22, name: "بونكس اوتوماتيك كيلو ٩", qty: 1, wholesale: 415, retail: "٤٣٠" },
-            { id: 23, name: "برسيل اوتوماتيك كيلو ١٠", qty: 1, wholesale: 600, retail: "٦٢٠" },
-            { id: 24, name: "معطر جو بخاخ فريدة ٤٦٠ مل", qty: 2, wholesale: 653, retail: "٦٠" },
-            { id: 25, name: "عرض مناديل سمایل اصفر", qty: 3, wholesale: 43, retail: "٥٠" },
-            { id: 26, name: "چركن فيبا ٤ كيلو", qty: 2, wholesale: 142.5, retail: "١٥٥ - ١٦٠" },
-            { id: 27, name: "چركن فيبا ٤ كيلو + ٦٠٠ جم هدية", qty: 2, wholesale: 163, retail: "١٧٠" },
-            { id: 28, name: "چركن فيبا ٣ كيلو", qty: 2, wholesale: 117, retail: "١٢٥" },
-            { id: 29, name: "كرتونة اوكسي منظف اطباق سايل ٦٠٠ مل", qty: 1, wholesale: 308, retail: "٢٨" },
-            { id: 30, name: "كرتونة اوكسي منظف اطباق سايل لتر ۱", qty: 1, wholesale: 460, retail: "٧٠" },
-            { id: 31, name: "كرتونة بريل منظف اطباق ٦٠٠ مل", qty: 1, wholesale: 366, retail: "٣٣" },
-            { id: 32, name: "كرتونة بريل التر صاروخ", qty: 1, wholesale: 585, retail: "٧٠" },
-            { id: 33, name: "برطمان اللهلوبة متعدد الاغراض", qty: 1, wholesale: 244, retail: "٥٠" },
-            { id: 34, name: "باور مزيل الدهون", qty: 6, wholesale: 44, retail: "٥٠" },
-            { id: 35, name: "لاستر مزيل دهون", qty: 6, wholesale: 75, retail: "٨٥" },
-            { id: 36, name: "زجاجة شامبو سجاد فايتر فلاش", qty: 4, wholesale: 65, retail: "٧٥" },
-            { id: 37, name: "زجاجة مسلك بالوعات فايتر فلاش", qty: 3, wholesale: 65, retail: "٧٥" },
-            { id: 38, name: "فايتر فلاش مزيل الدهون متعدد الاغراض", qty: 6, wholesale: 65, retail: "٧٥" },
-            { id: 39, name: "زجاجة معطر ارضية فريدا هووم ٤٨٠ مل", qty: 1, wholesale: 242, retail: "٥٠" },
-            { id: 40, name: "شاور جل دوش ٦٠٠ مل", qty: 4, wholesale: 52, retail: "٦٠ - ٦٥" },
-            { id: 41, name: "شاور جل دوش ١ لتر", qty: 4, wholesale: 80, retail: "٩٥" },
-            { id: 42, name: "شاور جل فريدا ٦٥٠ مل", qty: 8, wholesale: 80, retail: "٩٠ - ٩٥" },
-            { id: 43, name: "شاور جل فريدة ١.٢ لتر", qty: 9, wholesale: 135, retail: "١٤٥ - ١٥٠" },
-            { id: 44, name: "غسول الأيدين هاند ووش ريفولي", qty: 2, wholesale: 58, retail: "٦٥ - ٧٠" },
-            { id: 45, name: "غسول الأيدين هاند ووش فريدا عرض", qty: 4, wholesale: 82, retail: "-" },
-            { id: 46, name: "چركن فريدا داوني لتر ۲", qty: 4, wholesale: 85, retail: "٩٠ - ٩٥" },
-            { id: 47, name: "چركن فريدا داوني لتر ٤", qty: 4, wholesale: 140, retail: "١٥٠ - ١٦٠" },
-            { id: 48, name: "فريدا فلور مطهر ومعطر ارضيات لتر ۲", qty: 2, wholesale: 87, retail: "٩٥" },
-            { id: 49, name: "كرتونة باهي جل الوان ٥ جنيه", qty: 2, wholesale: 77, retail: "٥" },
-            { id: 50, name: "كرتونة برسيل جل ٥ جنيه", qty: 2, wholesale: 80, retail: "٥" },
-            { id: 51, name: "كرتونة برسيل جل اسود ٣ جنيه", qty: 2, wholesale: 95, retail: "٣" },
-            { id: 52, name: "كرتونة برسيل جل ١٠ جنيه", qty: 1, wholesale: 105, retail: "١٠" },
-            { id: 53, name: "دستة مورال ملمع أثاث", qty: 1, wholesale: 550, retail: "٦٠" },
-            { id: 54, name: "باهي ٥ جنيه", qty: 2, wholesale: 102, retail: "٥" },
-            { id: 55, name: "كرتونة باهي ١٠ جنيه", qty: 2, wholesale: 103, retail: "١٠" },
-            { id: 56, name: "كرتونة باهي ١٥ جنيه", qty: 2, wholesale: 105, retail: "١٥" },
-            { id: 57, name: "كرتونة باهي ٢٠ جنيه", qty: 2, wholesale: 140, retail: "٢٠" },
-            { id: 58, name: "كرتونة باهي ٢٥ جنيه", qty: 2, wholesale: 130, retail: "-" },
-            { id: 59, name: "كرتونة باهي كيلو ١", qty: 1, wholesale: 255, retail: "٧٠" },
-            { id: 60, name: "كرتونة باهي كيلو ١.٥", qty: 1, wholesale: 300, retail: "٩٥ - ١٠٠" },
-            { id: 61, name: "كرتونة باهي كيلو ٢", qty: 1, wholesale: 490, retail: "١٢٥" },
-            { id: 62, name: "كرتونة اوكسي ٥ جنيه", qty: 2, wholesale: 140, retail: "٥" },
-            { id: 63, name: "كرتونة اوكسي ١٠ جنيه", qty: 2, wholesale: 220, retail: "١٠" },
-            { id: 64, name: "كرتونة اوكسي ١٥ جنيه", qty: 2, wholesale: 160, retail: "١٥" },
-            { id: 65, name: "كرتونة اوكسي ٢٠ جنيه", qty: 2, wholesale: 146, retail: "٢٠" },
-            { id: 66, name: "كرتونة اوكسي ٢٥ جنيه", qty: 2, wholesale: 184, retail: "٢٥" },
-            { id: 67, name: "كرتونة اوكسي كيلو ١", qty: 1, wholesale: 440, retail: "٨٠" },
-            { id: 68, name: "كرتونة اوكسي ١.٥ كيلو", qty: 1, wholesale: 430, retail: "١٢٠ - ١٢٥" },
-            { id: 69, name: "كرتونة اوكسي ٢ كيلو", qty: 1, wholesale: 555, retail: "١٤٥" },
-            { id: 70, name: "كرتونة اريال ١٠ جنيه", qty: 2, wholesale: 140, retail: "١٠" },
-            { id: 71, name: "كرتونة اريال ٣٠ جنيه", qty: 1, wholesale: 147, retail: "٣٠" },
-            { id: 72, name: "شكارة فل 9 كجم", qty: 1, wholesale: 218, retail: "٢٧ للكيلو / ٢٣٥ شيكارة" },
-            { id: 73, name: "كرتونة اريال ٥ جنيه", qty: 2, wholesale: 103, retail: "٥" },
-            { id: 74, name: "كرتونة ليندو ٥ جنيه", qty: 2, wholesale: 102, retail: "٥" },
-            { id: 75, name: "كرتونة ليندو ١٠ جنيه", qty: 2, wholesale: 102, retail: "١٠" },
-            { id: 76, name: "كرتونة ليندو كيلو ١", qty: 1, wholesale: 252, retail: "٧٠" },
-            { id: 77, name: "كرتونة ليندو كيلو ٢", qty: 2, wholesale: 470, retail: "١٢٥" },
-            { id: 78, name: "كلوركس ظرف ١٠ جنيه ابيض", qty: 1, wholesale: 220, retail: "١٠" },
-            { id: 79, name: "كرتونة كلوركس ظرف ١٠ جنيه الوان", qty: 1, wholesale: 220, retail: "١٠" },
-            { id: 80, name: "كرتونة فلاش الهلال", qty: 1, wholesale: 80, retail: "١٠" },
-            { id: 81, name: "فانيش سائل مزيل بقع ٤٠ جم", qty: 1, wholesale: 330, retail: "١٥" },
-            { id: 82, name: "فانيش بودر مزيل بقع", qty: 1, wholesale: 270, retail: "١٥" },
-            { id: 83, name: "فانيش سائل مزيل بقع 100 جم", qty: 1, wholesale: 640, retail: "٣٣" },
-            { id: 84, name: "علبة بريكس بودر مزيل بقع", qty: 2, wholesale: 85, retail: "٥" },
-            { id: 85, name: "كرتونة صابون سافانا كلاسيك", qty: 1, wholesale: 700, retail: "١٧" },
-            { id: 86, name: "كرتونة صابون رويال", qty: 1, wholesale: 750, retail: "١٨ - ١٩" },
-            { id: 87, name: "كرتونة صابون ريفولي", qty: 1, wholesale: 625, retail: "١٥" },
-            { id: 88, name: "كرتونة صابون جوي", qty: 1, wholesale: 625, retail: "١٥" },
-            { id: 89, name: "كرتونة صابون انجلش", qty: 2, wholesale: 750, retail: "١٨" },
-            { id: 90, name: "كرتونة صابون لوكس", qty: 1, wholesale: 860, retail: "٢٠" },
-            { id: 91, name: "كرتونة صابون دوش ٦٠ جم", qty: 1, wholesale: 310, retail: "٨" },
-            { id: 92, name: "كرتونة صابون دوش", qty: 1, wholesale: 565, retail: "١٤" },
-            { id: 93, name: "كرتونة صابون كامي", qty: 1, wholesale: 830, retail: "٢٠" },
-            { id: 94, name: "دستة مبيد حشري نيو بيرسول ٣٠٠ مل", qty: 1, wholesale: 575, retail: "٥٠ - ٥٥" },
-            { id: 95, name: "دستة مبيد حشرات طائرة راجون ٣٠٠ مل", qty: 1, wholesale: 470, retail: "٤٥" },
-            { id: 96, name: "كرتونة ماكس كيلر مبيد حشرات زاحفة", qty: 1, wholesale: 375, retail: "٣٥ - ٤٠" },
-            { id: 97, name: "كرتونة مبيد حشري لعنة الفراعنة", qty: 1, wholesale: 240, retail: "٢٥" },
-            { id: 98, name: "كرتونة برسيل ٥ جنيه", qty: 2, wholesale: 103, retail: "٥" },
-            { id: 99, name: "كرتونة برسيل ١٠ جنيه", qty: 2, wholesale: 140, retail: "١٠" },
-            { id: 100, name: "كرتونة برسيل ٢٥ جنيه", qty: 1, wholesale: 185, retail: "٢٥" },
-            { id: 101, name: "كرتونة صابون شمس", qty: 1, wholesale: 350, retail: "١٠ - ١٢" },
-            { id: 102, name: "كرتونة باهي ٣٠ جنيه", qty: 2, wholesale: 150, retail: "٣٠" },
-            { id: 103, name: "شنطة حفاضات سيتي بيبي مقاس ٣", qty: 2, wholesale: 178, retail: "٥ للقطعة / ١٨٥ للشنطة" },
-            { id: 104, name: "شنطة حفاضات سيتي بيبي مقاس ٤", qty: 2, wholesale: 180, retail: "٥ للقطعة / ١٨٥ للشنطة" },
-            { id: 105, name: "شنطة حفاضات سيتي بيبي مقاس ٥", qty: 2, wholesale: 190, retail: "٥ للقطعة / ١٩٥ - ٢٠٠ للشنطة" },
-            { id: 106, name: "بخاخه فاضية", qty: 1, wholesale: 28, retail: "٢٥" },
-            { id: 107, name: "زجاجة ديتول ٢٥٠ مل", qty: 3, wholesale: 160, retail: "١٧٥" },
-            { id: 108, name: "مكن دروكو حريمي", qty: 6, wholesale: 20, retail: "١٠" },
-            { id: 109, name: "مكن حلاقة دروكو رجالي", qty: 6, wholesale: 18, retail: "٥" },
-            { id: 110, name: "علبة مكن حلاقة vip", qty: 1, wholesale: 225, retail: "٥ - ٦" },
-            { id: 111, name: "سويت صن لاين كيسة لازالة الشعر", qty: 1, wholesale: 212, retail: "١٥" },
-            { id: 112, name: "سويت حرير أصلي علبة لازالة الشعر", qty: 1, wholesale: 215, retail: "٢٠" },
-            { id: 113, name: "كريم ون لازالة الشعر", qty: 1, wholesale: 218, retail: "٢٥" },
-            { id: 114, name: "شفرات فلامنجو", qty: 1, wholesale: 215, retail: "٢٥" },
-            { id: 115, name: "معجون اسنان سيجنال صغير", qty: 6, wholesale: 13.5, retail: "١٧" },
-            { id: 116, name: "معجون اسنان سيجنال وسط", qty: 6, wholesale: 23.5, retail: "٢٧ - ٣٠" },
-            { id: 117, name: "معجون اسنان المسواك وسط ٥٠ جم", qty: 9, wholesale: 17.5, retail: "٢٥ - ٣٠" },
-            { id: 118, name: "معجون اسنان المسواك كبير ١٠٠ جم", qty: 9, wholesale: 33.5, retail: "٤٠ - ٤٥" },
-            { id: 119, name: "معجون اسنان سيجنال فحم كبير ١٠٠ مل", qty: 3, wholesale: 50, retail: "٣٥" },
-            { id: 120, name: "معجون اسنان سيجنال فحم وسط ٥٠ مل", qty: 3, wholesale: 29, retail: "٣٥" },
-            { id: 121, name: "معجون اسنان كلوز آب صغير", qty: 6, wholesale: 13.5, retail: "١٨" },
-            { id: 122, name: "معجون اسنان كلوز آب ٥٠ مل وسط", qty: 6, wholesale: 25, retail: "٣٥" },
-            { id: 123, name: "معجون اسنان كلوز آب كبير ١٠٠ مل", qty: 3, wholesale: 43, retail: "٥٥ - ٦٠" },
-            { id: 124, name: "ليفة استحمام كف", qty: 1, wholesale: 224, retail: "٣٠ - ٣٥" },
-            { id: 125, name: "ليفة استحمام ظهر", qty: 1, wholesale: 224, retail: "٣٠ - ٣٥" },
-            { id: 126, name: "ليفة استحمام كف مستورد", qty: 1, wholesale: 225, retail: "٣٥ - ٤٠" },
-            { id: 127, name: "ليفة إستحمام شاور مدورة", qty: 1, wholesale: 214, retail: "٢٠" },
-            { id: 128, name: "فرشاة اسنان كبار مستوردة", qty: 1, wholesale: 217.5, retail: "٢٥" },
-            { id: 129, name: "فرشاة اسنان كبار عادية", qty: 1, wholesale: 28, retail: "١٥" },
-            { id: 130, name: "فرشاة اسنان اطفال عادية", qty: 1, wholesale: 28, retail: "١٥" },
-            { id: 131, name: "استاند برفان ٢٤ ق", qty: 2, wholesale: 424, retail: "٣٠" },
-            { id: 132, name: "امواس مكنة الحلاقة لورد", qty: 1, wholesale: 260, retail: "١٥ - ٢٠" },
-            { id: 133, name: "اسبرينج ماي واي مزيل عرق", qty: 50, wholesale: 29, retail: "٣٥" },
-            { id: 134, name: "كرتونة بريل أكياس ٣٥ جم سلاسل", qty: 2, wholesale: 115, retail: "٣" },
-            { id: 135, name: "علبة بخور ناموس", qty: 3, wholesale: 90, retail: "١٠" },
-            { id: 136, name: "علبة مناديل مبللة رونزا ١٥ منديل", qty: 1, wholesale: 160, retail: "-" },
-            { id: 137, name: "ليفة مواعين ذكية أي سبونج", qty: 1, wholesale: 280, retail: "١٥" },
-            { id: 138, name: "بخور مسك الحرمين", qty: 1, wholesale: 100, retail: "١٥" },
-            { id: 139, name: "علبة بخور مزاج اخضر", qty: 1, wholesale: 100, retail: "١٥" },
-            { id: 140, name: "ليفة مواعين أسود", qty: 1, wholesale: 120, retail: "١٥" },
-            { id: 141, name: "ليفة مواعين ناعمة مستوردة", qty: 1, wholesale: 180, retail: "٢٠" },
-            { id: 142, name: "برسيل جل اوتوماتيك ٢.٥ كجم الوان", qty: 2, wholesale: 210, retail: "٢٣٠" },
-            { id: 143, name: "برسيل جل اوتوماتيك ٢.٥ كجم اسود", qty: 2, wholesale: 190, retail: "٢٠٠ - ٢١٠" },
-            { id: 144, name: "اوكسي جل اوتوماتيك ٢.٥ كجم الوان", qty: 2, wholesale: 182, retail: "١٩٥ - ٢٠٠" },
-            { id: 145, name: "اوكسي جل اوتوماتيك ٢.٥ كجم اسود", qty: 2, wholesale: 182, retail: " ١٩٥ - ٢٠٠" },
-            { id: 146, name: "تايد جل اوتوماتيك ٢.٥ كجم الوان", qty: 2, wholesale: 180, retail: " ١٩٠ - ١٩٥" },
-            { id: 147, name: "اريال جل اوتوماتيك ٢.٥ كيلو", qty: 2, wholesale: 203, retail: "٢٢٠ - ٢٣٠" },
-            { id: 148, name: "لفة سلك مواعين ٥ كيلو نصار ألماني", qty: 1, wholesale: 300, retail: "١٢" },
-            { id: 149, name: "شاور جل ماي واي ۲ لتر عبير الزهور", qty: 2, wholesale: 97, retail: "١١٠-١١٥" },
-            { id: 150, name: "شاور جل ماي واي ۲ لتر سهر الليالي", qty: 2, wholesale: 97, retail: "١١٠-١١٥" },
-            { id: 151, name: "شاور جل ماي واي ۲ لتر بنفسج", qty: 2, wholesale: 97, retail: "١١٠ - ١١٥" },
-            { id: 152, name: "شاور جل ماي واي ۲ لتر خوخ", qty: 2, wholesale: 97, retail: "١١٠ - ١١٥" },
-            { id: 153, name: "شاور جل ماي واي ۲ لتر إشراقة", qty: 2, wholesale: 100, retail: "١١٥" },
-            { id: 154, name: "شاور جل ماي واي ۲ لتر تندر", qty: 2, wholesale: 110, retail: "١٣٠" },
-            { id: 155, name: "صوفي فوط صحية طويل", qty: 8, wholesale: 85, retail: "٥٠ / عرض ٩٥" },
-            { id: 156, name: " صوفي فوط صحية طويل جداً", qty: 8, wholesale: 85, retail: "٥٠ / عرض ٩٥" },
-            { id: 157, name: "حصيرة سلك مدور نوفا استلس أصلي", qty: 3, wholesale: 50, retail: "٥ - ٦" },
-            { id: 158, name: "أولويز دبل مقاسات طويل وطويل جداً", qty: 30, wholesale: 47, retail: "٥٥" },
-            { id: 159, name: "أولويز مفرد مقاسات طويل وطويل جداً", qty: 10, wholesale: 27.5, retail: "٣٠" },
-            { id: 160, name: "كرتونة شامبو سباركل كبيرة أكياس", qty: 1, wholesale: 300, retail: "١" },
-            { id: 161, name: "كرتونة شامبو صان سيلك أكياس", qty: 1, wholesale: 270, retail: "١.٥" },
-            { id: 162, name: "بالة مناديل إسمايل سحب", qty: 1, wholesale: 260, retail: "١٨ قطعة / ٥٠ عرض" },
-            { id: 163, name: " مناديل زينة جيب", qty: 2, wholesale: 185, retail: "٢.٥ قطعة / ٢٠ - ٢٥ شرنك" },
-            { id: 164, name: " هاربيك منظف حمامات", qty: 1, wholesale: 224, retail: "٣٠" },
-            { id: 165, name: "كيروكس مبيد حشرات زاحفة", qty: 6, wholesale: 83, retail: "٩٠ - ٩٥" },
-            { id: 166, name: " مبيد حشرات راجون بودرة ١٢٠ جم", qty: 1, wholesale: 195, retail: "٢٥" },
-            { id: 167, name: "عجينة صراصير صغيرة", qty: 6, wholesale: 25, retail: "٣٠" },
-            { id: 168, name: "كلوركس أبيض لتر", qty: 8, wholesale: 26.5, retail: "٣٠" },
-            { id: 169, name: "كلوركس ألوان ١ لتر", qty: 8, wholesale: 62, retail: "٦٥ - ٧٠" },
-            { id: 170, name: "بريكس ألوان لتر ١", qty: 8, wholesale: 46, retail: "٥٠" },
-            { id: 171, name: "بريكس أبيض ١ لتر", qty: 8, wholesale: 21, retail: "٢٥" },
-            { id: 172, name: "كلوركس ألوان ۲ لتر", qty: 4, wholesale: 121, retail: "١٣٠" },
-            { id: 173, name: "أكتيفا لتر ١ ألوان", qty: 8, wholesale: 35, retail: "٤٥" },
-            { id: 174, name: "بليدج ملمع أثاث", qty: 6, wholesale: 63, retail: "٧٠" },
-            { id: 175, name: "فريدا خشب ملمع أثاث", qty: 6, wholesale: 59, retail: "٦٥ - ٧٠" },
-            { id: 176, name: "فنيك العاشر", qty: 1, wholesale: 240, retail: "٤٧" },
-            { id: 177, name: "فريدا ملمع ومنظف زجاجا عرض", qty: 6, wholesale: 53, retail: "٦٥" },
-            { id: 178, name: "عرض ملمع زجاج تاتش", qty: 6, wholesale: 25, retail: "٣٥ - ٤٠" },
-            { id: 179, name: "چركن وفير منظف أطباق ٤ كيلو", qty: 4, wholesale: 120, retail: "١٣٠" },
-            { id: 180, name: " برسيل جل ظرف ٧٠٠ مل", qty: 1, wholesale: 410, retail: "٥٥" },
-            { id: 181, name: " اوكسي سائل ٤٠٠ جم ظرف منظف اطباق", qty: 1, wholesale: 240, retail: "٢٥" },
-            { id: 182, name: "كريم حلاقة 5 خمسات", qty: 3, wholesale: 17.5, retail: "٢٥" },
-            { id: 183, name: "كريم حلاقة 3 خمسات", qty: 3, wholesale: 17.5, retail: "٢٥" },
-            { id: 184, name: "كريم حلاقة تمارا", qty: 3, wholesale: 17.5, retail: "٢٥" },
-            { id: 185, name: "كريم ترطيب وتفتيح البشرة فير أند لافلي ١٨ جم صغير", qty: 3, wholesale: 16.5, retail: "٢٠" },
-            { id: 186, name: "بودرة قدم بيور", qty: 1, wholesale: 214, retail: "٢٥" },
-            { id: 187, name: "بودرة أوبال أطفال", qty: 3, wholesale: 17, retail: "٢٥" },
-            { id: 188, name: "قطن أذن كبير ٢٠٠ عود بلاستيك", qty: 6, wholesale: 18, retail: "٢٥ - ٣٠" },
-            { id: 189, name: " شاور دوش أكياس", qty: 2, wholesale: 120, retail: "٢.٥" },
-            { id: 190, name: "شامبو أطفال نونو ٣٠٠ مل ", qty: 4, wholesale: 55, retail: "٧٥" },
-            { id: 191, name: "ورقة لاصق لزجاج البوتجاز", qty: 6, wholesale: 13.5, retail: "٢٠" },
-            { id: 192, name: "مكعبات مسك", qty: 2, wholesale: 47, retail: "١٠" },
-            { id: 193, name: "غسول للوجه والبشرة إيفونا", qty: 3, wholesale: 25, retail: "٤٠" },
-            { id: 194, name: "مناديل مبللة ٦٠ منديل مور", qty: 4, wholesale: 16, retail: "٢٠" },
-            { id: 195, name: "مناديل مبللة ١٢٠ منديل إيرو تاتس", qty: 4, wholesale: 24, retail: "٣٠ - ٣٥" },
-            { id: 196, name: "علبة بخور كبير ٥ ساعات", qty: 6, wholesale: 45, retail: "١٢" },
-            { id: 197, name: "حنة جلوري أكياس", qty: 18, wholesale: 36, retail: "٤٠" },
-            { id: 198, name: " أكياس جل شعر هيركود", qty: 1, wholesale: 217.5, retail: "٢" },
-            { id: 199, name: " حفاضات سيتي بيبي مقاس ٦", qty: 2, wholesale: 205, retail: "٦ للقطعة / ٢١٠ - ٢١٥ للشنطة" },
-            { id: 200, name: " حفاضات سيتي بيبي مقاس ٢", qty: 2, wholesale: 155, retail: " ٥ للقطعة / ١٦٠ - ١٦٥ للشنطة " },
-            { id: 201, name: " اريال كيلو ٢", qty: 1, wholesale: 540, retail: "١٤٥" },
-            { id: 202, name: "اوكسي جل ٥ جنيه", qty: 1, wholesale: 75, retail: "5" },
-            { id: 203, name: "اوكسي جل ١٠ جنيه", qty: 1, wholesale: 108, retail: "10" },
-            { id: 204, name: "اوكسي جل ١٥ جنيه", qty: 1, wholesale: 108, retail: "15" },
-            { id: 206, name: "كيس حمام كريم فاتيكا", qty: 1, wholesale: 8, retail: "10" },
-            { id: 208, name: " كلوركس بودرة مزيل بقع", qty: 1, wholesale: 85, retail: "5" },
-            { id: 209, name: "كريم تفتيح وترطيب البشرة فير آند لافلي ٤٠ جم", qty: 1, wholesale: 29.5, retail: "35" },
-            { id: 210, name: "شامبو فاتيكا ٤٠٠ مل", qty: 1, wholesale: 65, retail: "70 - 75" },
-            { id: 211, name: "شامبو صن سيلك ٣٥٠ مل", qty: 1, wholesale: 68, retail: "75 - 80" },
-            { id: 212, name: "كريم شعر فاتيكا ١٤٠ مل وسط", qty: 1, wholesale: 45, retail: "50 - 55" },
-            { id: 213, name: "سبراي تندر", qty: 1, wholesale: 65, retail: "80 - 90" },
-            { id: 214, name: "شامبو كلير ضد القشرة ١٨٠ مل صغير", qty: 1, wholesale: 65, retail: "75 - 85" },
-            { id: 215, name: "حمام كريم فاتيكا ١ كيلو", qty: 1, wholesale: 108, retail: "120" },
-            { id: 216, name: "إريال أوتوماتيك ١ كيلو", qty: 1, wholesale: 65, retail: "75" },
-            { id: 217, name: "حمام كريم مينك ١ كيلو", qty: 1, wholesale: 105, retail: "115" },
-            { id: 218, name: "كريم هيرفود مينك ٢٥٠ مل", qty: 1, wholesale: 40.5, retail: "45 - 50" },
-            { id: 219, name: "فازلين مرطب أورال طبي ٧٠ مل وسط", qty: 1, wholesale: 23, retail: "30 - 35" },
-            { id: 220, name: "جل ترطيب كعب الغزال", qty: 1, wholesale: 20, retail: "25"},
-            { id: 221, name: "كريم شعر تمارا", qty: 1, wholesale: 27.5, retail: "35" },
-        ];
+  <!-- ================= 4. منطق Firebase والتفاعل ================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+    import {
+      getFirestore,
+      collection,
+      getDocs,
+      addDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-        // ================================================================
-        //  DOM references
-        // ================================================================
-        const grid = document.getElementById('productGrid');
-        const searchInput = document.getElementById('searchInput');
-        const clearBtn = document.getElementById('clearSearch');
-        const productCount = document.getElementById('productCount');
-        const statsTotal = document.getElementById('statsTotal');
-        const clearCacheBtn = document.getElementById('clearCacheBtn');
-        const toast = document.getElementById('toastMessage');
-        const toastText = document.getElementById('toastText');
+    const firebaseConfig = {
+      apiKey: "AIzaSyD4i406EEdn8MbTnDSYnsWDeuYUPfBeMNM",
+      authDomain: "content-data-aa8e6.firebaseapp.com",
+      projectId: "content-data-aa8e6",
+      storageBucket: "content-data-aa8e6.firebasestorage.app",
+      messagingSenderId: "270635766733",
+      appId: "1:270635766733:web:8d912f29491ca6783e2a84",
+      measurementId: "G-862K6FFB1X"
+    };
 
-        statsTotal.textContent = products.length;
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+    const db = getFirestore(app);
 
-        // ================================================================
-        //  أيقونة المنتج
-        // ================================================================
-        function getProductIcon(name) {
-            if (name.includes('صابون')) return 'fa-soap';
-            if (name.includes('فرشاة') || name.includes('فرشة')) return 'fa-brush';
-            if (name.includes('معجون')) return 'fa-toothbrush';
-            if (name.includes('ليفة')) return 'fa-hand-sparkles';
-            if (name.includes('بخور')) return 'fa-leaf';
-            if (name.includes('كلوركس') || name.includes('بريكس')) return 'fa-bottle-water';
-            if (name.includes('مكن')) return 'fa-bolt';
-            if (name.includes('شفرات') || name.includes('امواس')) return 'fa-cut';
-            if (name.includes('مناديل')) return 'fa-box';
-            if (name.includes('ديتول')) return 'fa-shield-halved';
-            if (name.includes('بخاخ')) return 'fa-spray-can-sparkles';
-            if (name.includes('كريم')) return 'fa-cream';
-            if (name.includes('شاور')) return 'fa-shower';
-            if (name.includes('مسواك')) return 'fa-tooth';
-            if (name.includes('حفاضات')) return 'fa-baby';
-            if (name.includes('مبيد') || name.includes('حشرات')) return 'fa-bug';
-            if (name.includes('بريل') || name.includes('منظف')) return 'fa-bucket';
-            if (name.includes('ملمع')) return 'fa-spray-can';
-            if (name.includes('جل')) return 'fa-droplet';
-            if (name.includes('بودرة')) return 'fa-flask';
-            if (name.includes('فوط')) return 'fa-heart';
-            return 'fa-cube';
-        }
+    // الفئات المبدئية الأربع المعتمدة (تزرع تلقائياً إذا كانت قاعدة البيانات فارغة)
+    const INITIAL_CATEGORIES = [
+      {
+        name: "برنامج سيرش",
+        slug: "search-program",
+        description: "تحقيقات استقصائية واستكشاف الأسرار والفراغات والممرات المخفية بتقنيات حديثة.",
+        imageUrl: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=900&q=80",
+        hashtags: ["#برنامج_سيرش", "#تحقيق", "#أسرار_الواقع"],
+        youtubePlaylistUrl: "https://www.youtube.com/playlist?list=PLrAXtmErZgOeiKm4sgNOknGvNjby9efdf",
+        order: 1
+      },
+      {
+        name: "تخبيط سبورت",
+        slug: "takhbeet-sport",
+        description: "تحليلات رياضية عميقة، أرقام وتكتيكات وراء كل مباراة وحدث رياضي.",
+        imageUrl: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=900&q=80",
+        hashtags: ["#تخبيط_سبورت", "#تحليل_رياضي", "#تكتيك"],
+        youtubePlaylistUrl: "https://www.youtube.com/playlist?list=PLrAXtmErZgOeiKm4sgNOknGvNjby9efdf",
+        order: 2
+      },
+      {
+        name: "أراء و انتقادات",
+        slug: "opinions-criticism",
+        description: "مساحة حرة للحوار الموضوعي، مراجعات نقدية، وأراء حول القضايا المطروحة.",
+        imageUrl: "https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=900&q=80",
+        hashtags: ["#أراء_وانتقادات", "#نقد", "#حوار"],
+        youtubePlaylistUrl: "https://www.youtube.com/playlist?list=PLrAXtmErZgOeiKm4sgNOknGvNjby9efdf",
+        order: 3
+      },
+      {
+        name: "كتاب دين",
+        slug: "religion-book",
+        description: "قراءات وتدبرات ومعارف دينية موثوقة بأسلوب عصري مبسط.",
+        imageUrl: "https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=900&q=80",
+        hashtags: ["#كتاب_دين", "#تدبر", "#معرفة"],
+        youtubePlaylistUrl: "https://www.youtube.com/playlist?list=PLrAXtmErZgOeiKm4sgNOknGvNjby9efdf",
+        order: 4
+      }
+    ];
 
-        // ================================================================
-        //  عرض المنتجات
-        // ================================================================
-        function renderProducts(filter = '') {
-            const filterLower = filter.trim().toLowerCase();
-            let filtered = products;
-            if (filterLower !== '') {
-                filtered = products.filter(p =>
-                    p.name.toLowerCase().includes(filterLower) ||
-                    p.id.toString().includes(filterLower)
-                );
-            }
-            productCount.textContent = filtered.length;
+    const DEFAULT_PROJECTS = [
+      {
+        title: "أسرار الهرم الأكبر والممر الغامض",
+        subtitle: "تحقيق استقصائي يكشف أسرار الفراغات والممرات المخفية بتقنيات المسح الحديثة",
+        categoryName: "برنامج سيرش",
+        imageUrl: "https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=900&q=80",
+        youtubeVideoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        progress: 94,
+        tag: "مسح هولوجرامي"
+      },
+      {
+        title: "تحليل البيانات الميدانية",
+        subtitle: "لوحة تحكم تفاعلية لقراءة الأرقام والاتجاهات في الزمن الحقيقي",
+        categoryName: "تخبيط سبورت",
+        imageUrl: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80",
+        youtubeVideoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        progress: 88,
+        tag: "تحليل رقمي"
+      },
+      {
+        title: "كشف الأسرار وتفكيك الشائعات",
+        subtitle: "منهجية نقدية لفحص الآراء والانتقادات وتمييز الدليل من الادعاء",
+        categoryName: "أراء و انتقادات",
+        imageUrl: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=900&q=80",
+        youtubeVideoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        progress: 76,
+        tag: "ملف نقدي"
+      },
+      {
+        title: "مخطوطات ومعاني — كتاب دين",
+        subtitle: "جولة بصرية تفاعلية في كنوز المعرفة والتدبر",
+        categoryName: "كتاب دين",
+        imageUrl: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=900&q=80",
+        youtubeVideoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        progress: 91,
+        tag: "تفاعلي هولوجرام"
+      }
+    ];
 
-            if (filtered.length === 0) {
-                grid.innerHTML = `
-                    <div class="no-result">
-                        <i class="fas fa-box-open"></i>
-                        لا توجد منتجات تطابق "<strong>${filter}</strong>"
-                        <br><span style="font-size:0.9rem; color:#94a3b8;">جرب كلمة بحث مختلفة</span>
-                    </div>
-                `;
-                return;
-            }
+    // تحويل رابط يوتيوب (قائمة تشغيل أو فيديو مفرد) إلى رابط Embed
+    function buildYouTubeEmbedUrl(url) {
+      if (!url) return "https://www.youtube.com/embed/videoseries?list=PLrAXtmErZgOeiKm4sgNOknGvNjby9efdf";
+      try {
+        const u = new URL(url);
+        const listId = u.searchParams.get("list");
+        const videoId = u.searchParams.get("v");
+        if (listId) return `https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(listId)}`;
+        if (videoId) return `https://www.youtube.com/embed/${encodeURIComponent(videoId)}`;
+        if (u.pathname.includes("/embed/")) return url;
+        const parts = u.pathname.split("/").filter(Boolean);
+        if (parts.length > 0) return `https://www.youtube.com/embed/${encodeURIComponent(parts[parts.length - 1])}`;
+      } catch (e) {
+        console.warn("رابط يوتيوب غير قياسي:", url);
+      }
+      return url;
+    }
 
-            let html = '';
-            filtered.forEach(p => {
-                const icon = getProductIcon(p.name);
-                const retailDisplay = p.retail && p.retail !== '-' ? p.retail : 'غير محدد';
-                html += `
-                    <div class="product-card">
-                        <div class="product-id">#${p.id}</div>
-                        <div class="product-name">
-                            <i class="fas ${icon}"></i> ${p.name}
-                        </div>
-                        <div class="product-details">
-                            <span class="qty"><i class="fas fa-box"></i> الكمية: ${p.qty}</span>
-                            <span><i class="fas fa-coins"></i> الجملة: ${p.wholesale} جنيه</span>
-                        </div>
-                        <div class="product-price-wrapper">
-                            <span class="price-label">
-                                <i class="fas fa-tag"></i> سعر البيع
-                            </span>
-                            <span class="product-price">${retailDisplay} جنيه</span>
-                        </div>
-                    </div>
-                `;
+    // فتح مشغل يوتيوب المدمج
+    const playerModal = document.getElementById("playerModal");
+    const ytPlayerIframe = document.getElementById("ytPlayerIframe");
+    const playerModalTitle = document.getElementById("playerModalTitle");
+    const playerModalHashtags = document.getElementById("playerModalHashtags");
+
+    function openYouTubePlayer(title, url, hashtags = []) {
+      playerModalTitle.textContent = title || "قائمة التشغيل";
+      playerModalHashtags.textContent = (hashtags || []).join(" ");
+      ytPlayerIframe.src = buildYouTubeEmbedUrl(url) + "&autoplay=1";
+      playerModal.classList.add("open");
+    }
+
+    function closeYouTubePlayer() {
+      playerModal.classList.remove("open");
+      ytPlayerIframe.src = "";
+    }
+
+    document.getElementById("closePlayerBtn").addEventListener("click", closeYouTubePlayer);
+    playerModal.addEventListener("click", (e) => {
+      if (e.target === playerModal) closeYouTubePlayer();
+    });
+
+    // حالة البيانات
+    let currentCategories = [];
+    let currentProjects = DEFAULT_PROJECTS;
+
+    // جلب الفئات من Firestore + الزرع التلقائي إن كانت فارغة
+    async function loadCategories() {
+      const grid = document.getElementById("categoriesGrid");
+      grid.innerHTML = `<div style="color:var(--cyan); padding:14px;">جاري تحميل الفئات من Firebase...</div>`;
+      try {
+        const snap = await getDocs(collection(db, "categories"));
+        if (snap.empty) {
+          // زرع الفئات الأربع المبدئية في Firestore
+          for (const cat of INITIAL_CATEGORIES) {
+            await addDoc(collection(db, "categories"), {
+              ...cat,
+              createdAt: serverTimestamp()
             });
-            grid.innerHTML = html;
+          }
+          currentCategories = INITIAL_CATEGORIES;
+        } else {
+          currentCategories = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+          currentCategories.sort((a, b) => (a.order || 99) - (b.order || 99));
         }
+      } catch (err) {
+        console.warn("تعذر الاتصال المباشر بـ Firestore، تم استخدام البيانات المحلية:", err);
+        currentCategories = INITIAL_CATEGORIES;
+      }
+      renderCategories(currentCategories);
+    }
 
-        // ================================================================
-        //  البحث
-        // ================================================================
-        searchInput.addEventListener('input', function() {
-            const val = this.value;
-            renderProducts(val);
-            clearBtn.classList.toggle('visible', val.length > 0);
+    // عرض بطاقات الفئات مع الصور التلقائية والهاشتاجات وقائمة اليوتيوب
+    function renderCategories(list) {
+      const grid = document.getElementById("categoriesGrid");
+      if (!list || list.length === 0) {
+        grid.innerHTML = `<div style="color:var(--text-muted);">لا توجد فئات مطابقة.</div>`;
+        return;
+      }
+      grid.innerHTML = list.map((cat, idx) => `
+        <article class="cat-card" tabindex="0" data-cat-index="${idx}">
+          <div class="cat-thumb-wrap">
+            <img src="${cat.imageUrl}" alt="${cat.name}" loading="lazy"
+                 onerror="this.src='https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80'" />
+            <div class="cat-play-overlay">
+              <span class="cat-yt-pill">▶ تشغيل قائمة YouTube</span>
+            </div>
+          </div>
+          <div class="cat-body">
+            <h4>${cat.name}</h4>
+            <p>${cat.description || "استكشف محتوى هذه الفئة وقائمة التشغيل المرتبطة بها."}</p>
+            <div class="hashtags-row">
+              ${(Array.isArray(cat.hashtags) ? cat.hashtags : String(cat.hashtags || "").split(" "))
+                .filter(Boolean)
+                .map(tag => `<span class="hashtag">${tag.startsWith("#") ? tag : "#" + tag}</span>`).join("")}
+            </div>
+            <div class="cat-footer">
+              <span>تشغيل قائمة التشغيل الداخلية</span>
+              <span>⤢</span>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      // ربط حدث النقر و Enter لتشغيل قائمة اليوتيوب
+      grid.querySelectorAll(".cat-card").forEach(card => {
+        const idx = Number(card.dataset.catIndex);
+        const cat = list[idx];
+        const openCat = () => openYouTubePlayer(
+          `قائمة تشغيل: ${cat.name}`,
+          cat.youtubePlaylistUrl,
+          cat.hashtags
+        );
+        card.addEventListener("click", openCat);
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openCat(); }
         });
+      });
+    }
 
-        clearBtn.addEventListener('click', function() {
-            searchInput.value = '';
-            renderProducts('');
-            this.classList.remove('visible');
-            searchInput.focus();
+    // عرض المشاريع التفاعلية
+    function renderProjects() {
+      const grid = document.getElementById("projectsGrid");
+      grid.innerHTML = currentProjects.map((p, i) => `
+        <article class="proj-card" tabindex="0" data-proj-index="${i}">
+          <div class="proj-meta">
+            <span>${p.categoryName || "تفاعلي"}</span>
+            <span>${p.tag || "HUD"}</span>
+          </div>
+          <h4>${p.title}</h4>
+          <p>${p.subtitle}</p>
+          <div class="progress-bar"><span style="width:${p.progress || 85}%"></span></div>
+          <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--cyan);">
+            <span>مؤشر التحليل: ${p.progress || 85}%</span>
+            <span>فتح التجربة ⤢</span>
+          </div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll(".proj-card").forEach(card => {
+        const idx = Number(card.dataset.projIndex);
+        const proj = currentProjects[idx];
+        const openProj = () => openYouTubePlayer(proj.title, proj.youtubeVideoUrl, [proj.tag || "#تفاعلي"]);
+        card.addEventListener("click", openProj);
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") openProj();
         });
+      });
+    }
 
-        // ================================================================
-        //  تحديث البيانات
-        // ================================================================
-        function showToast(msg) {
-            toastText.textContent = msg;
-            toast.classList.add('show');
-            clearTimeout(toast._timer);
-            toast._timer = setTimeout(() => {
-                toast.classList.remove('show');
-            }, 3000);
+    // الفلترة عبر البحث الشامل
+    const searchInput = document.getElementById("globalSearchInput");
+    searchInput.addEventListener("input", () => {
+      const q = searchInput.value.trim().toLowerCase();
+      const filteredCats = currentCategories.filter(c =>
+        (c.name || "").toLowerCase().includes(q) ||
+        (c.description || "").toLowerCase().includes(q) ||
+        JSON.stringify(c.hashtags || "").toLowerCase().includes(q)
+      );
+      renderCategories(filteredCats);
+    });
+
+    // اختصار Ctrl+K للبحث السريع
+    window.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        searchInput.focus();
+      }
+      if (e.key === "Escape") {
+        closeYouTubePlayer();
+        document.getElementById("sidebar").classList.remove("open");
+      }
+    });
+
+    // شاشة الإنترو
+    const introOverlay = document.getElementById("introOverlay");
+    const hideIntro = () => introOverlay.classList.add("hidden");
+    document.getElementById("startExploreBtn").addEventListener("click", hideIntro);
+    document.getElementById("skipIntroBtn").addEventListener("click", hideIntro);
+    setTimeout(hideIntro, 5500);
+
+    // أزرار التنقل والسايدبار
+    const sidebar = document.getElementById("sidebar");
+    document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+      sidebar.classList.toggle("open");
+    });
+
+    document.querySelectorAll("[data-nav]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.nav;
+        sidebar.classList.remove("open");
+        if (target === "home") {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else if (target === "categories") {
+          document.getElementById("categoriesSection").scrollIntoView({ behavior: "smooth" });
+        } else if (target === "projects") {
+          document.getElementById("projectsSection").scrollIntoView({ behavior: "smooth" });
+        } else {
+          alert(`صفحة (${btn.textContent.trim()}) سيتم ربطها في الخطوة القادمة ضمن التنفيذ صفحة بصفحة.`);
         }
+      });
+    });
 
-        clearCacheBtn.addEventListener('click', async function() {
-            if ('caches' in window) {
-                try {
-                    const cacheNames = await caches.keys();
-                    for (const name of cacheNames) {
-                        if (name.includes('price-list') || name === 'v1' || name.startsWith('sw-cache')) {
-                            await caches.delete(name);
-                        }
-                    }
-                } catch (e) {
-                    console.warn('Cache clear error:', e);
-                }
-            }
+    document.getElementById("watchFeaturedBtn").addEventListener("click", () => {
+      openYouTubePlayer(
+        "الحلقة 1: أسرار الهرم الأكبر والممر الغامض",
+        "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        ["#برنامج_سيرش", "#الهرم_الأكبر"]
+      );
+    });
+    document.getElementById("goCategoriesBtn").addEventListener("click", () => {
+      document.getElementById("categoriesSection").scrollIntoView({ behavior: "smooth" });
+    });
+    document.getElementById("mobileCenterSearch").addEventListener("click", () => {
+      searchInput.focus();
+    });
+    document.getElementById("reloadDataBtn").addEventListener("click", loadCategories);
 
-            showToast('جاري تحديث الصفحة ...');
-            setTimeout(() => {
-                window.location.reload(true);
-            }, 600);
-        });
+    // دعم التنقل بالأسهم لأجهزة التلفزيون / الكمبيوتر (D-Pad Focus Navigation)
+    window.addEventListener("keydown", (e) => {
+      if (!["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) return;
+      const focusables = Array.from(document.querySelectorAll("button, input, .cat-card, .proj-card"));
+      const active = document.activeElement;
+      const idx = focusables.indexOf(active);
+      if (idx === -1) return;
+      if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        focusables[Math.max(0, idx - 1)]?.focus();
+      } else {
+        focusables[Math.min(focusables.length - 1, idx + 1)]?.focus();
+      }
+    });
 
-        // ================================================================
-        //  السنة الحالية
-        // ================================================================
-        document.getElementById('currentYear').textContent = new Date().getFullYear();
-
-        // ================================================================
-        //  العرض الأولي
-        // ================================================================
-        renderProducts();
-
-        // ================================================================
-        //  Service Worker
-        // ================================================================
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('sw.js')
-                .then(() => console.log('✅ Service Worker مسجل'))
-                .catch(err => console.log('❌ خطأ في SW:', err));
-        }
-    </script>
+    // التشغيل الأولي
+    renderProjects();
+    loadCategories();
+  </script>
 </body>
 </html>
