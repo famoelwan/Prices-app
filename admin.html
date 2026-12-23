@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>لوحة التحكم | برنامج سيرش & تخبيط</title>
+  <meta name="theme-color" content="#040b14" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #040b14;
+      --bg-panel: #081527;
+      --bg-card: rgba(11, 28, 46, 0.84);
+      --cyan: #00e5ff;
+      --cyan-soft: #38bdf8;
+      --gold: #fbbf24;
+      --green: #22c55e;
+      --red: #ef4444;
+      --text-main: #f0f9ff;
+      --text-muted: #94a3b8;
+      --border-glow: rgba(0, 229, 255, 0.35);
+      --shadow-neon: 0 0 18px rgba(0, 229, 255, 0.28);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      background: var(--bg-deep);
+      color: var(--text-main);
+      font-family: 'Cairo', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed; inset: 0;
+      background:
+        radial-gradient(circle at 80% 15%, rgba(0, 229, 255, 0.13), transparent 42%),
+        radial-gradient(circle at 12% 85%, rgba(251, 191, 36, 0.08), transparent 36%),
+        linear-gradient(rgba(0, 229, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+      pointer-events: none; z-index: 0;
+    }
+
+    /* ================= شاشة تسجيل الدخول ================= */
+    #authGate {
+      position: fixed; inset: 0; z-index: 5000;
+      background: radial-gradient(circle at center, #0a1f38 0%, #030811 78%);
+      display: flex; align-items: center; justify-content: center;
+      padding: 18px;
+    }
+    #authGate.hidden { display: none; }
+    .auth-card {
+      width: 100%; max-width: 430px;
+      background: rgba(8, 21, 39, 0.94);
+      border: 1px solid var(--cyan);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 0 40px rgba(0,229,255,0.25);
+      display: flex; flex-direction: column; gap: 14px;
+      text-align: center;
+    }
+    .auth-logo {
+      width: 72px; height: 72px; margin: 0 auto;
+      border-radius: 50%; border: 2px solid var(--cyan);
+      box-shadow: 0 0 22px rgba(0,229,255,0.5);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.9rem;
+      background: radial-gradient(circle, rgba(0,229,255,0.28), #051322);
+    }
+    .auth-card h2 { font-size: 1.35rem; font-weight: 900; }
+    .auth-card p { font-size: 0.84rem; color: var(--text-muted); line-height: 1.55; }
+
+    .field { display: flex; flex-direction: column; gap: 6px; text-align: right; }
+    .field label { font-size: 0.8rem; color: var(--cyan-soft); font-weight: 700; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      background: rgba(4, 11, 20, 0.9);
+      border: 1px solid rgba(0,229,255,0.32);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.88rem;
+      outline: none;
+      transition: 0.2s;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 12px rgba(0,229,255,0.35);
+    }
+    .field textarea { min-height: 84px; resize: vertical; }
+
+    .btn-sci {
+      background: linear-gradient(135deg, rgba(0,229,255,0.26), rgba(0,229,255,0.08));
+      border: 1px solid var(--cyan);
+      color: #fff; padding: 10px 20px; border-radius: 50px;
+      font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 0.88rem;
+      cursor: pointer; box-shadow: var(--shadow-neon); transition: all 0.22s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      text-decoration: none;
+    }
+    .btn-sci:hover, .btn-sci:focus-visible, .btn-sci.tv-focus {
+      background: var(--cyan); color: #03101c;
+      box-shadow: 0 0 26px var(--cyan); outline: none;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, rgba(251,191,36,0.3), rgba(251,191,36,0.08));
+      border-color: var(--gold); color: var(--gold);
+    }
+    .btn-gold:hover, .btn-gold.tv-focus { background: var(--gold); color: #03101c; box-shadow: 0 0 24px var(--gold); }
+    .btn-danger {
+      background: rgba(239,68,68,0.16);
+      border: 1px solid rgba(239,68,68,0.55);
+      color: #fca5a5;
+    }
+    .btn-danger:hover { background: var(--red); color: #fff; box-shadow: 0 0 18px var(--red); }
+
+    .auth-error {
+      background: rgba(239,68,68,0.14);
+      border: 1px solid rgba(239,68,68,0.5);
+      color: #fca5a5;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      display: none;
+    }
+    .auth-error.show { display: block; }
+    .auth-note {
+      font-size: 0.75rem; color: var(--text-muted);
+      background: rgba(0,229,255,0.06);
+      border: 1px dashed rgba(0,229,255,0.28);
+      padding: 9px 12px; border-radius: 10px; line-height: 1.6;
+    }
+
+    /* ================= هيكل التطبيق ================= */
+    .app-shell {
+      position: relative; z-index: 1;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      grid-template-rows: 68px 1fr 36px;
+      grid-template-areas:
+        "sidebar topbar"
+        "sidebar main"
+        "sidebar statusbar";
+      min-height: 100vh;
+    }
+
+    .topbar {
+      grid-area: topbar;
+      background: rgba(8, 21, 39, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-glow);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 22px; gap: 14px;
+      position: sticky; top: 0; z-index: 50;
+    }
+    .mobile-menu-btn {
+      display: none; background: none; border: 1px solid var(--border-glow);
+      color: var(--cyan); width: 40px; height: 40px; border-radius: 10px;
+      font-size: 1.2rem; cursor: pointer;
+    }
+    .brand-header { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+    .brand-logo-mini {
+      width: 42px; height: 42px; border-radius: 50%;
+      border: 2px solid var(--cyan); box-shadow: var(--shadow-neon);
+      display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle, rgba(0,229,255,0.3), #061426);
+      font-weight: 900; color: var(--gold); font-size: 0.72rem;
+    }
+    .brand-text h1 { font-size: 1.05rem; font-weight: 900; line-height: 1.1; }
+    .brand-text span { font-family: 'Orbitron', sans-serif; font-size: 0.7rem; color: var(--cyan); letter-spacing: 1.5px; }
+
+    .user-bar { display: flex; align-items: center; gap: 10px; font-size: 0.82rem; color: var(--text-muted); }
+    .user-email-pill {
+      padding: 5px 12px; border-radius: 50px;
+      background: rgba(0,229,255,0.12); border: 1px solid rgba(0,229,255,0.32);
+      color: var(--cyan-soft); font-weight: 700; font-size: 0.78rem;
+    }
+
+    .sidebar {
+      grid-area: sidebar;
+      background: rgba(6, 16, 30, 0.95);
+      border-left: 1px solid var(--border-glow);
+      padding: 18px 14px;
+      display: flex; flex-direction: column; gap: 10px;
+      z-index: 60; transition: transform 0.3s ease;
+    }
+    .sidebar-brand {
+      display: flex; align-items: center; gap: 12px;
+      padding: 8px 10px 16px;
+      border-bottom: 1px solid rgba(0,229,255,0.2);
+      margin-bottom: 6px;
+    }
+    .nav-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 14px; border-radius: 12px;
+      color: var(--text-muted); text-decoration: none;
+      font-weight: 700; font-size: 0.93rem;
+      border: 1px solid transparent; cursor: pointer; transition: all 0.22s ease;
+      background: transparent; width: 100%; text-align: right; font-family: 'Cairo', sans-serif;
+    }
+    .nav-item:hover, .nav-item.active, .nav-item.tv-focus {
+      color: #fff;
+      background: linear-gradient(90deg, rgba(0,229,255,0.22), rgba(0,229,255,0.04));
+      border-color: var(--cyan);
+      box-shadow: inset 0 0 12px rgba(0,229,255,0.2);
+    }
+    .sidebar-footer {
+      margin-top: auto; padding-top: 12px;
+      border-top: 1px solid rgba(0,229,255,0.18);
+      font-size: 0.75rem; color: var(--text-muted);
+    }
+
+    .main-content {
+      grid-area: main;
+      padding: 18px 20px;
+      display: flex; flex-direction: column; gap: 18px;
+      max-width: 1480px; width: 100%; margin: 0 auto;
+    }
+
+    .statusbar {
+      grid-area: statusbar;
+      background: #030912;
+      border-top: 1px solid rgba(0,229,255,0.2);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 20px; font-size: 0.72rem; color: var(--text-muted);
+      font-family: 'Orbitron', 'Cairo', sans-serif;
+    }
+    .statusbar span.gold { color: var(--gold); }
+    .statusbar span.cyan { color: var(--cyan); }
+
+    /* رأس لوحة التحكم */
+    .admin-header {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 14px;
+      padding: 16px 20px; border-radius: 18px;
+      background: linear-gradient(90deg, rgba(0,229,255,0.14), rgba(8,21,39,0.9));
+      border: 1px solid rgba(0,229,255,0.35);
+      box-shadow: 0 0 24px rgba(0,229,255,0.14);
+    }
+    .admin-header h2 { font-size: 1.35rem; font-weight: 900; display: flex; align-items: center; gap: 10px; }
+    .admin-header p { font-size: 0.84rem; color: var(--text-muted); margin-top: 4px; }
+
+    /* بطاقات الإحصائيات */
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+    .stat-card {
+      padding: 14px 16px; border-radius: 14px;
+      background: rgba(11, 28, 46, 0.82);
+      border: 1px solid rgba(0,229,255,0.26);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .stat-card .stat-label { font-size: 0.78rem; color: var(--text-muted); }
+    .stat-card .stat-num { font-family: 'Orbitron', sans-serif; font-size: 1.4rem; font-weight: 900; color: var(--cyan); margin-top: 4px; }
+    .stat-card .stat-num.gold { color: var(--gold); }
+    .stat-icon { font-size: 1.8rem; }
+
+    /* تبويبات لوحة التحكم */
+    .admin-tabs { display: flex; gap: 10px; flex-wrap: wrap; }
+    .admin-tab {
+      background: rgba(8, 21, 39, 0.85);
+      border: 1px solid rgba(0,229,255,0.28);
+      color: var(--text-muted);
+      padding: 10px 18px; border-radius: 12px;
+      font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 0.88rem;
+      cursor: pointer; transition: 0.22s;
+    }
+    .admin-tab.active, .admin-tab:hover, .admin-tab.tv-focus {
+      background: rgba(0,229,255,0.18);
+      border-color: var(--cyan); color: #fff;
+      box-shadow: 0 0 16px rgba(0,229,255,0.3); outline: none;
+    }
+
+    /* شبكة المحرر + القائمة */
+    .crud-grid {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .panel-box {
+      background: rgba(7, 19, 36, 0.88);
+      border: 1px solid rgba(0,229,255,0.3);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: inset 0 0 22px rgba(0,229,255,0.06);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .panel-title {
+      font-size: 0.95rem; font-weight: 900; color: var(--cyan);
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 8px; border-bottom: 1px solid rgba(0,229,255,0.2);
+    }
+
+    .img-preview-box {
+      width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden;
+      background: #061426; border: 1px solid rgba(0,229,255,0.3);
+      position: relative;
+    }
+    .img-preview-box img { width: 100%; height: 100%; object-fit: cover; }
+    .img-preview-badge {
+      position: absolute; bottom: 8px; right: 8px;
+      background: rgba(4,11,20,0.85); border: 1px solid var(--cyan);
+      color: var(--cyan); font-size: 0.7rem; padding: 2px 8px; border-radius: 50px;
+    }
+
+    /* قوائم العناصر */
+    .items-list { display: flex; flex-direction: column; gap: 10px; max-height: 640px; overflow-y: auto; padding-left: 4px; }
+    .items-list::-webkit-scrollbar { width: 6px; }
+    .items-list::-webkit-scrollbar-thumb { background: var(--cyan); border-radius: 6px; }
+
+    .admin-item-row {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 12px; border-radius: 12px;
+      background: rgba(11, 28, 46, 0.82);
+      border: 1px solid rgba(0,229,255,0.2);
+    }
+    .admin-item-thumb {
+      width: 92px; aspect-ratio: 16/9; border-radius: 8px; overflow: hidden;
+      background: #061426; flex-shrink: 0;
+    }
+    .admin-item-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .admin-item-info { flex: 1; min-width: 0; }
+    .admin-item-info h4 { font-size: 0.92rem; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .admin-item-info p { font-size: 0.78rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .admin-item-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .mini-btn {
+      padding: 6px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 700;
+      font-family: 'Cairo', sans-serif; cursor: pointer; border: 1px solid rgba(0,229,255,0.32);
+      background: rgba(0,229,255,0.12); color: #fff; transition: 0.2s;
+    }
+    .mini-btn:hover { background: var(--cyan); color: #03101c; }
+    .mini-btn.del { background: rgba(239,68,68,0.16); border-color: rgba(239,68,68,0.5); color: #fca5a5; }
+    .mini-btn.del:hover { background: var(--red); color: #fff; }
+
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    /* إشعارات Toast */
+    #toastBox {
+      position: fixed; bottom: 24px; left: 24px; z-index: 6000;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .toast {
+      background: rgba(8, 21, 39, 0.96);
+      border: 1px solid var(--cyan);
+      color: #fff; padding: 10px 16px; border-radius: 12px;
+      box-shadow: 0 0 22px rgba(0,229,255,0.35);
+      font-size: 0.85rem; font-weight: 700;
+      animation: fadeSlide 0.25s ease;
+    }
+    .toast.error { border-color: var(--red); box-shadow: 0 0 22px rgba(239,68,68,0.4); }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(10px); } }
+
+    /* شريط التنقل السفلي للهاتف */
+    .mobile-bottom-nav {
+      display: none; position: fixed; bottom: 0; right: 0; left: 0;
+      height: 64px; background: rgba(6, 16, 30, 0.96);
+      backdrop-filter: blur(14px); border-top: 1px solid var(--border-glow);
+      z-index: 100; align-items: center; justify-content: space-around; padding: 0 8px;
+    }
+    .mob-nav-btn {
+      background: none; border: none; color: var(--text-muted);
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-family: 'Cairo', sans-serif; font-size: 0.7rem; font-weight: 700;
+      cursor: pointer; padding: 6px 10px; border-radius: 10px; text-decoration: none;
+    }
+    .mob-nav-btn.active { color: var(--cyan); text-shadow: 0 0 8px var(--cyan); }
+    .mob-nav-btn .mob-icon { font-size: 1.2rem; }
+    .mob-search-center {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,229,255,0.45), #071b30);
+      border: 2px solid var(--cyan); box-shadow: 0 0 18px var(--cyan);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.35rem; transform: translateY(-12px); color: #fff; cursor: pointer;
+    }
+
+    @media (max-width: 1120px) {
+      .crud-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 960px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+        grid-template-rows: 62px 1fr 64px;
+        grid-template-areas: "topbar" "main" "mobnav";
+      }
+      .sidebar {
+        position: fixed; top: 0; bottom: 0; right: 0; width: 270px;
+        transform: translateX(100%); box-shadow: -10px 0 30px rgba(0,0,0,0.7);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .mobile-menu-btn { display: flex; align-items: center; justify-content: center; }
+      .statusbar { display: none; }
+      .mobile-bottom-nav { display: flex; grid-area: mobnav; }
+      .user-bar { display: none; }
+      .main-content { padding: 12px 12px 84px; }
+      .form-row-2 { grid-template-columns: 1fr; }
+    }
+    @media (min-width: 1600px), (min-resolution: 1920dpi) {
+      .tv-focus { outline: 4px solid var(--cyan) !important; outline-offset: 4px; box-shadow: 0 0 35px var(--cyan) !important; transform: scale(1.02); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= شاشة تسجيل الدخول (Firebase Auth) ================= -->
+  <div id="authGate">
+    <form class="auth-card" id="loginForm">
+      <div class="auth-logo">🔐</div>
+      <h2>بوابة لوحة التحكم</h2>
+      <p>سجّل الدخول بحساب الأدمن (Firebase Email/Password) لإدارة الفئات والمشاريع التفاعلية.</p>
+
+      <div class="auth-error" id="authErrorBox"></div>
+
+      <div class="field">
+        <label for="adminEmail">البريد الإلكتروني (Email)</label>
+        <input type="email" id="adminEmail" placeholder="admin@example.com" required autocomplete="username" />
+      </div>
+      <div class="field">
+        <label for="adminPass">كلمة المرور (Password)</label>
+        <input type="password" id="adminPass" placeholder="••••••••" required autocomplete="current-password" />
+      </div>
+
+      <button type="submit" class="btn-sci" id="loginSubmitBtn">🚀 تسجيل الدخول</button>
+      <a class="btn-sci btn-gold" href="index.html" style="text-decoration:none;">← العودة للرئيسية</a>
+
+      <div class="auth-note">
+        ℹ️ <strong>ملاحظة إعداد Firebase:</strong> تأكد من تفعيل مزود <code>Email/Password</code> في Firebase Console ← Authentication، وإنشاء مستخدم أدمن واحد على الأقل.
+      </div>
+    </form>
+  </div>
+
+  <!-- ================= هيكل لوحة التحكم ================= -->
+  <div class="app-shell" id="adminShell" style="display:none;">
+
+    <!-- السايدبار -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo-mini">SEARCH</div>
+        <div class="brand-text">
+          <h1>برنامج سيرش</h1>
+          <span>ADMIN CONTROL HUD</span>
+        </div>
+      </div>
+
+      <a class="nav-item" href="index.html"><span class="icon">🏠</span> الرئيسية</a>
+      <a class="nav-item" href="categories.html"><span class="icon">🗂️</span> الفئات وقوائم التشغيل</a>
+      <a class="nav-item" href="projects.html"><span class="icon">🔮</span> المشاريع التفاعلية</a>
+      <a class="nav-item active" href="admin.html"><span class="icon">⚙️</span> لوحة التحكم (Admin)</a>
+
+      <button class="nav-item btn-danger" id="logoutSideBtn" style="margin-top:10px; justify-content:center;">
+        <span class="icon">🚪</span> تسجيل الخروج
+      </button>
+
+      <div class="sidebar-footer">
+        <div>الصفحة 4: لوحة الأدمن</div>
+        <div style="color: var(--cyan); margin-top:4px;">Firestore: content-data-aa8e6</div>
+      </div>
+    </aside>
+
+    <!-- الشريط العلوي -->
+    <header class="topbar">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="القائمة">☰</button>
+        <a class="brand-header" href="index.html">
+          <div class="brand-logo-mini">🔍</div>
+          <div class="brand-text">
+            <h1>لوحة التحكم</h1>
+            <span>ADMIN HUD • FIRESTORE CRUD</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="user-bar">
+        <span class="user-email-pill" id="loggedUserEmail">admin@search.hud</span>
+        <button class="btn-sci btn-danger" id="logoutTopBtn" style="padding:6px 14px; font-size:0.78rem;">خروج</button>
+      </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+
+      <section class="admin-header">
+        <div>
+          <h2>⚙️ لوحة إدارة المحتوى المرتبطة بـ Firebase</h2>
+          <p>أضف أو عدّل أو احذف الفئات (مع الصور والهاشتاجات وقوائم YouTube) والمشاريع التفاعلية مباشرة في Firestore.</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn-sci btn-gold" id="seedDefaultDataBtn">🌱 زرع البيانات المبدئية الأربع</button>
+          <button class="btn-sci" id="refreshAllBtn">🔄 تحديث القوائم</button>
+        </div>
+      </section>
+
+      <!-- إحصائيات سريعة -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">إجمالي الفئات</div>
+            <div class="stat-num" id="statCatsCount">0</div>
+          </div>
+          <div class="stat-icon">🗂️</div>
+        </div>
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">إجمالي المشاريع التفاعلية</div>
+            <div class="stat-num gold" id="statProjectsCount">0</div>
+          </div>
+          <div class="stat-icon">🔮</div>
+        </div>
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">حالة الاتصال</div>
+            <div class="stat-num" style="font-size:1rem; color:var(--green);">Firestore Connected</div>
+          </div>
+          <div class="stat-icon">🛰️</div>
+        </div>
+      </section>
+
+      <!-- تبويبات لوحة التحكم -->
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-admin-tab="categories">🗂️ إدارة الفئات</button>
+        <button class="admin-tab" data-admin-tab="projects">🔮 إدارة المشاريع التفاعلية</button>
+      </div>
+
+      <!-- ================= تبويب الفئات ================= -->
+      <section id="tabCategories" class="crud-grid">
+        <!-- نموذج إضافة/تعديل فئة -->
+        <form class="panel-box" id="categoryForm">
+          <div class="panel-title">
+            <span id="catFormTitle">➕ إضافة فئة جديدة</span>
+            <button type="button" class="mini-btn" id="resetCatFormBtn">تفريغ الحقول</button>
+          </div>
+          <input type="hidden" id="catDocId" />
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="catName">اسم الفئة *</label>
+              <input type="text" id="catName" placeholder="مثال: برنامج سيرش" required />
+            </div>
+            <div class="field">
+              <label for="catSlug">المعرف Slug (اختياري)</label>
+              <input type="text" id="catSlug" placeholder="search-program" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="catDesc">وصف الفئة *</label>
+            <textarea id="catDesc" placeholder="وصف مختصر يظهر على بطاقة الفئة..." required></textarea>
+          </div>
+
+          <div class="field">
+            <label for="catImageUrl">رابط الصورة المباشر (Image URL) *</label>
+            <input type="url" id="catImageUrl" placeholder="https://..." required />
+          </div>
+
+          <div class="img-preview-box">
+            <img id="catImgPreview" src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80" alt="معاينة الفئة" />
+            <span class="img-preview-badge">معاينة تلقائية 16:9</span>
+          </div>
+
+          <div class="field">
+            <label for="catHashtags">الهاشتاجات (مفصولة بمسافة أو فاصلة)</label>
+            <input type="text" id="catHashtags" placeholder="#برنامج_سيرش #تحقيق #أسرار" />
+          </div>
+
+          <div class="field">
+            <label for="catPlaylistUrl">رابط قائمة تشغيل YouTube *</label>
+            <input type="url" id="catPlaylistUrl" placeholder="https://www.youtube.com/playlist?list=..." required />
+          </div>
+
+          <div class="field">
+            <label for="catOrder">ترتيب العرض</label>
+            <input type="number" id="catOrder" value="1" min="1" max="99" />
+          </div>
+
+          <button type="submit" class="btn-sci" id="saveCatBtn">💾 حفظ الفئة في Firestore</button>
+        </form>
+
+        <!-- قائمة الفئات الحالية -->
+        <div class="panel-box">
+          <div class="panel-title">
+            <span>📋 الفئات المسجلة حالياً</span>
+            <span id="catListBadge" style="color:var(--cyan); font-size:0.8rem;">0 فئة</span>
+          </div>
+          <div class="items-list" id="adminCategoriesList"></div>
+        </div>
+      </section>
+
+      <!-- ================= تبويب المشاريع التفاعلية ================= -->
+      <section id="tabProjects" class="crud-grid" style="display:none;">
+        <!-- نموذج إضافة/تعديل مشروع -->
+        <form class="panel-box" id="projectForm">
+          <div class="panel-title">
+            <span id="projFormTitle">➕ إضافة مشروع تفاعلي جديد</span>
+            <button type="button" class="mini-btn" id="resetProjFormBtn">تفريغ الحقول</button>
+          </div>
+          <input type="hidden" id="projDocId" />
+
+          <div class="field">
+            <label for="projTitle">عنوان المشروع *</label>
+            <input type="text" id="projTitle" placeholder="أسرار الهرم الأكبر والممر الغامض" required />
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="projCategory">الفئة المرتبطة *</label>
+              <select id="projCategory" required></select>
+            </div>
+            <div class="field">
+              <label for="projHoloMode">وضع الهولوجرام</label>
+              <select id="projHoloMode">
+                <option value="pyramid">🔺 هرم ثلاثي الأبعاد (pyramid)</option>
+                <option value="radar">📡 رادار ميداني (radar)</option>
+                <option value="waveform">🎵 طيف الموجات (waveform)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="projSubtitle">الوصف الفرعي *</label>
+            <textarea id="projSubtitle" placeholder="تحقيق استقصائي يكشف أسرار الفراغات..." required></textarea>
+          </div>
+
+          <div class="field">
+            <label for="projImageUrl">رابط الصورة المباشر *</label>
+            <input type="url" id="projImageUrl" placeholder="https://..." required />
+          </div>
+
+          <div class="img-preview-box">
+            <img id="projImgPreview" src="https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=900&q=80" alt="معاينة المشروع" />
+            <span class="img-preview-badge">معاينة تلقائية 16:9</span>
+          </div>
+
+          <div class="field">
+            <label for="projYoutubeUrl">رابط فيديو YouTube *</label>
+            <input type="url" id="projYoutubeUrl" placeholder="https://www.youtube.com/watch?v=..." required />
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="projAccuracy">نسبة الدقة</label>
+              <input type="text" id="projAccuracy" value="94.2%" />
+            </div>
+            <div class="field">
+              <label for="projDepth">عمق المسح</label>
+              <input type="text" id="projDepth" value="63.6 م" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="projStatus">حالة الملف</label>
+              <input type="text" id="projStatus" value="مكتمل ✓" />
+            </div>
+            <div class="field">
+              <label for="projFeed">رقم التغذية Feed</label>
+              <input type="text" id="projFeed" value="1066255" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="projReport">فقرات التقرير (كل سطر = نقطة)</label>
+            <textarea id="projReport" placeholder="تم رصد فراغات داخلية...&#10;الممر المخفي يمتد لعمق 63.6 متراً..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-sci" id="saveProjBtn">💾 حفظ المشروع في Firestore</button>
+        </form>
+
+        <!-- قائمة المشاريع الحالية -->
+        <div class="panel-box">
+          <div class="panel-title">
+            <span>📋 المشاريع المسجلة حالياً</span>
+            <span id="projListBadge" style="color:var(--cyan); font-size:0.8rem;">0 مشروع</span>
+          </div>
+          <div class="items-list" id="adminProjectsList"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- شريط الحالة السفلي -->
+    <footer class="statusbar">
+      <div>● Admin Session متصلة بـ Firestore — <span class="cyan">content-data-aa8e6</span></div>
+      <div>Ctrl+K بحث | أسهم D-Pad للتنقل</div>
+      <div class="gold">الصفحة 4 — Firebase Admin CRUD HUD</div>
+    </footer>
+
+    <!-- شريط التنقل السفلي (Mobile) -->
+    <nav class="mobile-bottom-nav">
+      <a class="mob-nav-btn" href="index.html"><span class="mob-icon">🏠</span> الرئيسية</a>
+      <a class="mob-nav-btn" href="categories.html"><span class="mob-icon">🗂️</span> الفئات</a>
+      <button class="mob-search-center" id="mobileCenterSearch" aria-label="تبديل التبويب">🔄</button>
+      <a class="mob-nav-btn" href="projects.html"><span class="mob-icon">🔮</span> تفاعلي</a>
+      <a class="mob-nav-btn active" href="admin.html"><span class="mob-icon">👤</span> حسابي</a>
+    </nav>
+  </div>
+
+  <!-- إشعارات Toast -->
+  <div id="toastBox"></div>
+
+  <!-- ================= Firebase Auth + Firestore CRUD ================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      getDocs,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      doc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD4i406EEdn8MbTnDSYnsWDeuYUPfBeMNM",
+      authDomain: "content-data-aa8e6.firebaseapp.com",
+      projectId: "content-data-aa8e6",
+      storageBucket: "content-data-aa8e6.firebasestorage.app",
+      messagingSenderId: "270635766733",
+      appId: "1:270635766733:web:8d912f29491ca6783e2a84",
+      measurementId: "G-862K6FFB1X"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    getAnalytics(app);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // البيانات المبدئية الأربع
+    const INITIAL_CATEGORIES = [
+      {
+        name: "برنامج سيرش",
+        slug: "search-program",
+        description: "تحقيقات استقصائية واستكشاف الأسرار والفراغات والممرات المخفية بتقنيات حديثة.",
+        imageUrl: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=900&q=80",
+        hashtags: ["#برنامج_سيرش", "#تحقيق", "#أسرار_الواقع"],
+        youtubePlaylistUrl: "https://www.youtube.com/playlist?list=PLrAXtmErZgOeiKm4sgNOknGvNjby9efdf",
+        order: 1
+      },
+      {
+        name: "تخبيط سبورت",
+        slug: "takhbeet-sport",
+        description: "تحليلات رياضية عميقة، أرقام وتكتيكات وراء كل مباراة وحدث رياضي.",
+        imageUrl: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=900&q=80",
+        hashtags: ["#تخبيط_سبورت", "#تحليل_رياضي", "#تكتيك"],
+        youtubePlaylistUrl: "https://www.youtube.com/playlist?list=PLrAXtmErZgOeiKm4sgNOknGvNjby9efdf",
+        order: 2
+      },
+      {
+        name: "أراء و انتقادات",
+        slug: "opinions-criticism",
+        description: "مساحة حرة للحوار الموضوعي، مراجعات نقدية، وأراء حول القضايا المطروحة.",
+        imageUrl: "https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=900&q=80",
+        hashtags: ["#أراء_وانتقادات", "#نقد", "#حوار"],
+        youtubePlaylistUrl: "https://www.youtube.com/playlist?list=PLrAXtmErZgOeiKm4sgNOknGvNjby9efdf",
+        order: 3
+      },
+      {
+        name: "كتاب دين",
+        slug: "religion-book",
+        description: "قراءات وتدبرات ومعارف دينية موثوقة بأسلوب عصري مبسط.",
+        imageUrl: "https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=900&q=80",
+        hashtags: ["#كتاب_دين", "#تدبر", "#معرفة"],
+        youtubePlaylistUrl: "https://www.youtube.com/playlist?list=PLrAXtmErZgOeiKm4sgNOknGvNjby9efdf",
+        order: 4
+      }
+    ];
+
+    const INITIAL_PROJECTS = [
+      {
+        title: "أسرار الهرم الأكبر والممر الغامض",
+        categoryName: "برنامج سيرش",
+        subtitle: "تحقيق استقصائي يكشف أسرار الفراغات والممرات المخفية بتقنيات المسح الحديثة.",
+        imageUrl: "https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=900&q=80",
+        youtubeVideoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        holoMode: "pyramid",
+        telemetry: { accuracy: "94.2%", depth: "63.6 م", status: "مكتمل ✓" },
+        metrics: { feed: "1066255", confidence: "94.2%", signal: "Stable", depthMeters: "63.6" },
+        report: [
+          "تم رصد فراغات داخلية غير معتادة خلف الجدار الشمالي باستخدام المسح الراداري.",
+          "الممر المخفي يمتد لعمق 63.6 متراً بنسبة دقة 94.2%."
+        ]
+      },
+      {
+        title: "تحليل البيانات الميدانية والتكتيك الرقمي",
+        categoryName: "تخبيط سبورت",
+        subtitle: "لوحة تحكم تفاعلية لقراءة الأرقام والاتجاهات الرياضية في الزمن الحقيقي.",
+        imageUrl: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80",
+        youtubeVideoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        holoMode: "radar",
+        telemetry: { accuracy: "91.8%", depth: "تغطية 100%", status: "مباشر ●" },
+        metrics: { feed: "884210", confidence: "91.8%", signal: "Live Radar", depthMeters: "0.0" },
+        report: ["تفكيك الأداء التكتيكي عبر رادار الحركة والتمركز داخل الملعب."]
+      }
+    ];
+
+    // عناصر DOM
+    const authGate = document.getElementById("authGate");
+    const adminShell = document.getElementById("adminShell");
+    const loginForm = document.getElementById("loginForm");
+    const authErrorBox = document.getElementById("authErrorBox");
+    const loggedUserEmail = document.getElementById("loggedUserEmail");
+
+    const toastBox = document.getElementById("toastBox");
+    function showToast(msg, isError = false) {
+      const el = document.createElement("div");
+      el.className = `toast ${isError ? "error" : ""}`;
+      el.textContent = msg;
+      toastBox.appendChild(el);
+      setTimeout(() => el.remove(), 3400);
+    }
+
+    let categoriesCache = [];
+    let projectsCache = [];
+
+    // ================= معالجة الأخطاء بالعربية =================
+    function formatAuthError(err) {
+      const code = err?.code || "";
+      if (code.includes("invalid-credential") || code.includes("wrong-password") || code.includes("user-not-found")) {
+        return "بيانات الدخول غير صحيحة. تأكد من البريد وكلمة المرور أو أنشئ المستخدم في Firebase Console.";
+      }
+      if (code.includes("too-many-requests")) return "محاولات كثيرة خاطئة. حاول لاحقاً.";
+      if (code.includes("operation-not-allowed")) return "مزود Email/Password غير مفعّل في Firebase Authentication.";
+      return err?.message || "حدث خطأ غير متوقع أثناء تسجيل الدخول.";
+    }
+
+    // تسجيل الدخول
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      authErrorBox.classList.remove("show");
+      const email = document.getElementById("adminEmail").value.trim();
+      const pass = document.getElementById("adminPass").value;
+      const btn = document.getElementById("loginSubmitBtn");
+      btn.textContent = "⏳ جاري التحقق...";
+      btn.disabled = true;
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+      } catch (err) {
+        authErrorBox.textContent = formatAuthError(err);
+        authErrorBox.classList.add("show");
+      } finally {
+        btn.textContent = "🚀 تسجيل الدخول";
+        btn.disabled = false;
+      }
+    });
+
+    // مراقبة حالة الجلسة
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        authGate.classList.add("hidden");
+        adminShell.style.display = "grid";
+        loggedUserEmail.textContent = user.email || "Admin";
+        await loadAllAdminData();
+      } else {
+        authGate.classList.remove("hidden");
+        adminShell.style.display = "none";
+      }
+    });
+
+    // تسجيل الخروج
+    async function doLogout() {
+      await signOut(auth);
+      showToast("تم تسجيل الخروج بنجاح");
+    }
+    document.getElementById("logoutSideBtn").addEventListener("click", doLogout);
+    document.getElementById("logoutTopBtn").addEventListener("click", doLogout);
+
+    // ================= جلب البيانات =================
+    async function loadAllAdminData() {
+      try {
+        const [catSnap, projSnap] = await Promise.all([
+          getDocs(collection(db, "categories")),
+          getDocs(collection(db, "projects"))
+        ]);
+        categoriesCache = catSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+        categoriesCache.sort((a, b) => (a.order || 99) - (b.order || 99));
+        projectsCache = projSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+      } catch (err) {
+        console.error(err);
+        showToast("تعذر قراءة البيانات — تحقق من صلاحيات Firestore Rules: " + (err.code || err.message), true);
+      }
+      renderStats();
+      renderAdminCategories();
+      renderAdminProjects();
+      populateCategorySelect();
+    }
+
+    function renderStats() {
+      document.getElementById("statCatsCount").textContent = categoriesCache.length;
+      document.getElementById("statProjectsCount").textContent = projectsCache.length;
+    }
+
+    function populateCategorySelect() {
+      const sel = document.getElementById("projCategory");
+      const names = categoriesCache.length
+        ? categoriesCache.map(c => c.name)
+        : ["برنامج سيرش", "تخبيط سبورت", "أراء و انتقادات", "كتاب دين"];
+      sel.innerHTML = names.map(n => `<option value="${n}">${n}</option>`).join("");
+    }
+
+    // ================= إدارة الفئات CRUD =================
+    const catForm = document.getElementById("categoryForm");
+    const catDocId = document.getElementById("catDocId");
+    const catName = document.getElementById("catName");
+    const catSlug = document.getElementById("catSlug");
+    const catDesc = document.getElementById("catDesc");
+    const catImageUrl = document.getElementById("catImageUrl");
+    const catImgPreview = document.getElementById("catImgPreview");
+    const catHashtags = document.getElementById("catHashtags");
+    const catPlaylistUrl = document.getElementById("catPlaylistUrl");
+    const catOrder = document.getElementById("catOrder");
+    const catFormTitle = document.getElementById("catFormTitle");
+
+    catImageUrl.addEventListener("input", () => {
+      if (catImageUrl.value.trim()) catImgPreview.src = catImageUrl.value.trim();
+    });
+    catImgPreview.addEventListener("error", () => {
+      catImgPreview.src = "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80";
+    });
+
+    function resetCategoryForm() {
+      catDocId.value = "";
+      catForm.reset();
+      catOrder.value = (categoriesCache.length + 1);
+      catFormTitle.textContent = "➕ إضافة فئة جديدة";
+      document.getElementById("saveCatBtn").textContent = "💾 حفظ الفئة في Firestore";
+      catImgPreview.src = "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80";
+    }
+    document.getElementById("resetCatFormBtn").addEventListener("click", resetCategoryForm);
+
+    catForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const rawTags = catHashtags.value.trim();
+      const hashtags = rawTags
+        ? rawTags.split(/[\s,]+/).filter(Boolean).map(t => t.startsWith("#") ? t : "#" + t)
+        : [];
+
+      const payload = {
+        name: catName.value.trim(),
+        slug: catSlug.value.trim() || catName.value.trim().toLowerCase().replace(/\s+/g, "-"),
+        description: catDesc.value.trim(),
+        imageUrl: catImageUrl.value.trim(),
+        hashtags,
+        youtubePlaylistUrl: catPlaylistUrl.value.trim(),
+        order: Number(catOrder.value) || 1
+      };
+
+      try {
+        if (catDocId.value) {
+          await updateDoc(doc(db, "categories", catDocId.value), payload);
+          showToast("✅ تم تحديث الفئة بنجاح");
+        } else {
+          await addDoc(collection(db, "categories"), { ...payload, createdAt: serverTimestamp() });
+          showToast("✅ تمت إضافة الفئة إلى Firestore");
+        }
+        resetCategoryForm();
+        await loadAllAdminData();
+      } catch (err) {
+        showToast("فشل الحفظ: " + (err.code || err.message), true);
+      }
+    });
+
+    function renderAdminCategories() {
+      const box = document.getElementById("adminCategoriesList");
+      document.getElementById("catListBadge").textContent = `${categoriesCache.length} فئة`;
+      if (!categoriesCache.length) {
+        box.innerHTML = `<div style="color:var(--text-muted); padding:12px;">لا توجد فئات بعد. أضف فئة أو استخدم زر زرع البيانات المبدئية.</div>`;
+        return;
+      }
+      box.innerHTML = categoriesCache.map(c => `
+        <div class="admin-item-row">
+          <div class="admin-item-thumb">
+            <img src="${c.imageUrl}" alt="${c.name}" onerror="this.src='https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80'" />
+          </div>
+          <div class="admin-item-info">
+            <h4>${c.name} <span style="color:var(--gold); font-size:0.75rem;">#${c.order || 1}</span></h4>
+            <p>${(Array.isArray(c.hashtags) ? c.hashtags.join(" ") : c.hashtags || "")}</p>
+          </div>
+          <div class="admin-item-actions">
+            <button class="mini-btn" data-edit-cat="${c.id}">✏️ تعديل</button>
+            <button class="mini-btn del" data-del-cat="${c.id}">🗑️ حذف</button>
+          </div>
+        </div>
+      `).join("");
+
+      box.querySelectorAll("[data-edit-cat]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const c = categoriesCache.find(x => x.id === btn.dataset.editCat);
+          if (!c) return;
+          catDocId.value = c.id;
+          catName.value = c.name || "";
+          catSlug.value = c.slug || "";
+          catDesc.value = c.description || "";
+          catImageUrl.value = c.imageUrl || "";
+          catImgPreview.src = c.imageUrl || catImgPreview.src;
+          catHashtags.value = Array.isArray(c.hashtags) ? c.hashtags.join(" ") : (c.hashtags || "");
+          catPlaylistUrl.value = c.youtubePlaylistUrl || "";
+          catOrder.value = c.order || 1;
+          catFormTitle.textContent = `✏️ تعديل الفئة: ${c.name}`;
+          document.getElementById("saveCatBtn").textContent = "💾 حفظ التعديلات";
+          window.scrollTo({ top: 220, behavior: "smooth" });
+        });
+      });
+
+      box.querySelectorAll("[data-del-cat]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.delCat;
+          const c = categoriesCache.find(x => x.id === id);
+          if (!confirm(`هل تريد حذف الفئة "${c?.name || id}" نهائياً من Firestore؟`)) return;
+          try {
+            await deleteDoc(doc(db, "categories", id));
+            showToast("🗑️ تم حذف الفئة");
+            await loadAllAdminData();
+          } catch (err) {
+            showToast("فشل الحذف: " + (err.code || err.message), true);
+          }
+        });
+      });
+    }
+
+    // ================= إدارة المشاريع CRUD =================
+    const projForm = document.getElementById("projectForm");
+    const projDocId = document.getElementById("projDocId");
+    const projTitle = document.getElementById("projTitle");
+    const projCategory = document.getElementById("projCategory");
+    const projHoloMode = document.getElementById("projHoloMode");
+    const projSubtitle = document.getElementById("projSubtitle");
+    const projImageUrl = document.getElementById("projImageUrl");
+    const projImgPreview = document.getElementById("projImgPreview");
+    const projYoutubeUrl = document.getElementById("projYoutubeUrl");
+    const projAccuracy = document.getElementById("projAccuracy");
+    const projDepth = document.getElementById("projDepth");
+    const projStatus = document.getElementById("projStatus");
+    const projFeed = document.getElementById("projFeed");
+    const projReport = document.getElementById("projReport");
+    const projFormTitle = document.getElementById("projFormTitle");
+
+    projImageUrl.addEventListener("input", () => {
+      if (projImageUrl.value.trim()) projImgPreview.src = projImageUrl.value.trim();
+    });
+    projImgPreview.addEventListener("error", () => {
+      projImgPreview.src = "https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=900&q=80";
+    });
+
+    function resetProjectForm() {
+      projDocId.value = "";
+      projForm.reset();
+      projAccuracy.value = "94.2%";
+      projDepth.value = "63.6 م";
+      projStatus.value = "مكتمل ✓";
+      projFeed.value = "1066255";
+      projFormTitle.textContent = "➕ إضافة مشروع تفاعلي جديد";
+      document.getElementById("saveProjBtn").textContent = "💾 حفظ المشروع في Firestore";
+      projImgPreview.src = "https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=900&q=80";
+    }
+    document.getElementById("resetProjFormBtn").addEventListener("click", resetProjectForm);
+
+    projForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const reportLines = projReport.value
+        .split("\n")
+        .map(l => l.trim())
+        .filter(Boolean);
+
+      const payload = {
+        title: projTitle.value.trim(),
+        categoryName: projCategory.value,
+        holoMode: projHoloMode.value,
+        subtitle: projSubtitle.value.trim(),
+        imageUrl: projImageUrl.value.trim(),
+        youtubeVideoUrl: projYoutubeUrl.value.trim(),
+        telemetry: {
+          accuracy: projAccuracy.value.trim() || "94.2%",
+          depth: projDepth.value.trim() || "63.6 م",
+          status: projStatus.value.trim() || "مكتمل ✓"
+        },
+        metrics: {
+          feed: projFeed.value.trim() || "1066255",
+          confidence: projAccuracy.value.trim() || "94.2%",
+          signal: "Active HUD",
+          depthMeters: projDepth.value.trim() || "63.6"
+        },
+        report: reportLines.length ? reportLines : [projSubtitle.value.trim()]
+      };
+
+      try {
+        if (projDocId.value) {
+          await updateDoc(doc(db, "projects", projDocId.value), payload);
+          showToast("✅ تم تحديث المشروع بنجاح");
+        } else {
+          await addDoc(collection(db, "projects"), { ...payload, createdAt: serverTimestamp() });
+          showToast("✅ تمت إضافة المشروع إلى Firestore");
+        }
+        resetProjectForm();
+        await loadAllAdminData();
+      } catch (err) {
+        showToast("فشل حفظ المشروع: " + (err.code || err.message), true);
+      }
+    });
+
+    function renderAdminProjects() {
+      const box = document.getElementById("adminProjectsList");
+      document.getElementById("projListBadge").textContent = `${projectsCache.length} مشروع`;
+      if (!projectsCache.length) {
+        box.innerHTML = `<div style="color:var(--text-muted); padding:12px;">لا توجد مشاريع بعد.</div>`;
+        return;
+      }
+      box.innerHTML = projectsCache.map(p => `
+        <div class="admin-item-row">
+          <div class="admin-item-thumb">
+            <img src="${p.imageUrl}" alt="${p.title}" onerror="this.src='https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=900&q=80'" />
+          </div>
+          <div class="admin-item-info">
+            <h4>${p.title}</h4>
+            <p>${p.categoryName || "تفاعلي"} • وضع: ${p.holoMode || "pyramid"} • ${p.telemetry?.accuracy || "94%"}</p>
+          </div>
+          <div class="admin-item-actions">
+            <button class="mini-btn" data-edit-proj="${p.id}">✏️ تعديل</button>
+            <button class="mini-btn del" data-del-proj="${p.id}">🗑️ حذف</button>
+          </div>
+        </div>
+      `).join("");
+
+      box.querySelectorAll("[data-edit-proj]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const p = projectsCache.find(x => x.id === btn.dataset.editProj);
+          if (!p) return;
+          projDocId.value = p.id;
+          projTitle.value = p.title || "";
+          if ([...projCategory.options].some(o => o.value === p.categoryName)) {
+            projCategory.value = p.categoryName;
+          }
+          projHoloMode.value = p.holoMode || "pyramid";
+          projSubtitle.value = p.subtitle || "";
+          projImageUrl.value = p.imageUrl || "";
+          projImgPreview.src = p.imageUrl || projImgPreview.src;
+          projYoutubeUrl.value = p.youtubeVideoUrl || "";
+          projAccuracy.value = p.telemetry?.accuracy || "94.2%";
+          projDepth.value = p.telemetry?.depth || "63.6 م";
+          projStatus.value = p.telemetry?.status || "مكتمل ✓";
+          projFeed.value = p.metrics?.feed || "1066255";
+          projReport.value = Array.isArray(p.report) ? p.report.join("\n") : "";
+          projFormTitle.textContent = `✏️ تعديل المشروع: ${p.title}`;
+          document.getElementById("saveProjBtn").textContent = "💾 حفظ التعديلات";
+          window.scrollTo({ top: 220, behavior: "smooth" });
+        });
+      });
+
+      box.querySelectorAll("[data-del-proj]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.delProj;
+          const p = projectsCache.find(x => x.id === id);
+          if (!confirm(`هل تريد حذف المشروع "${p?.title || id}" نهائياً؟`)) return;
+          try {
+            await deleteDoc(doc(db, "projects", id));
+            showToast("🗑️ تم حذف المشروع");
+            await loadAllAdminData();
+          } catch (err) {
+            showToast("فشل الحذف: " + (err.code || err.message), true);
+          }
+        });
+      });
+    }
+
+    // ================= زرع البيانات المبدئية =================
+    document.getElementById("seedDefaultDataBtn").addEventListener("click", async () => {
+      if (!confirm("سيتم إضافة الفئات الأربع المبدئية والمشاريع التجريبية إلى Firestore. متابعة؟")) return;
+      try {
+        for (const cat of INITIAL_CATEGORIES) {
+          await addDoc(collection(db, "categories"), { ...cat, createdAt: serverTimestamp() });
+        }
+        for (const proj of INITIAL_PROJECTS) {
+          await addDoc(collection(db, "projects"), { ...proj, createdAt: serverTimestamp() });
+        }
+        showToast("🌱 تم زرع الفئات والمشاريع المبدئية بنجاح");
+        await loadAllAdminData();
+      } catch (err) {
+        showToast("فشل الزرع: " + (err.code || err.message), true);
+      }
+    });
+
+    document.getElementById("refreshAllBtn").addEventListener("click", loadAllAdminData);
+
+    // ================= التبويبات والتنقل =================
+    document.querySelectorAll(".admin-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        const target = tab.dataset.adminTab;
+        document.querySelectorAll(".admin-tab").forEach(t => t.classList.toggle("active", t === tab));
+        document.getElementById("tabCategories").style.display = target === "categories" ? "grid" : "none";
+        document.getElementById("tabProjects").style.display = target === "projects" ? "grid" : "none";
+      });
+    });
+
+    const sidebar = document.getElementById("sidebar");
+    document.getElementById("mobileMenuBtn").addEventListener("click", () => sidebar.classList.toggle("open"));
+    document.getElementById("mobileCenterSearch").addEventListener("click", () => {
+      const tabs = document.querySelectorAll(".admin-tab");
+      const activeIdx = [...tabs].findIndex(t => t.classList.contains("active"));
+      tabs[(activeIdx + 1) % tabs.length].click();
+    });
+
+    // اختصارات الكيبورد + D-Pad
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") sidebar.classList.remove("open");
+      if (!["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) return;
+      if (document.activeElement && ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+      const focusables = Array.from(document.querySelectorAll("button, a, input, select, textarea"))
+        .filter(el => el.offsetParent !== null);
+      const idx = focusables.indexOf(document.activeElement);
+      if (idx === -1) return;
+      if (e.key === "ArrowLeft" || e.key === "ArrowUp") focusables[Math.max(0, idx - 1)]?.focus();
+      else focusables[Math.min(focusables.length - 1, idx + 1)]?.focus();
+    });
+  </script>
+</body>
+</html>
