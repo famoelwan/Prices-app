@@ -1,0 +1,73 @@
+{
+  "name": " T5BEET & تخبيط",
+  "short_name": "T5",
+  "description": "منصة استكشاف وتفاعل هولوجرامي — البحث مستمر خلف الواقع",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "fullscreen"],
+  "orientation": "any",
+  "background_color": "#040b14",
+  "theme_color": "#040b14",
+  "categories": ["entertainment", "education", "news"],
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "الرئيسية",
+      "short_name": "الرئيسية",
+      "url": "./index.html",
+      "description": "العودة إلى شاشة البداية"
+    },
+    {
+      "name": "الفئات وقوائم التشغيل",
+      "short_name": "الفئات",
+      "url": "./categories.html",
+      "description": "استكشاف الفئات وقوائم YouTube"
+    },
+    {
+      "name": "المشاريع التفاعلية",
+      "short_name": "هولوجرام",
+      "url": "./projects.html",
+      "description": "محطة الهولوجرام ثلاثي الأبعاد"
+    },
+    {
+      "name": "وضع التلفزيون الذكي",
+      "short_name": "Smart TV",
+      "url": "./tv.html",
+      "description": "واجهة 10-Foot UI للشاشات الكبيرة"
+    },
+    {
+      "name": "لوحة التحكم",
+      "short_name": "Admin",
+      "url": "./admin.html",
+      "description": "إدارة الفئات والمشاريع"
+    }
+  ]
+}
