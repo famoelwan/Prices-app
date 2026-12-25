@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#0d2c4d"/>
+      <stop offset="100%" stop-color="#040b14"/>
+    </radialGradient>
+    <linearGradient id="cy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00e5ff"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="gd" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="100%" stop-color="#d4af37"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="210" fill="none" stroke="url(#cy)" stroke-width="6" stroke-dasharray="18 12" opacity="0.75"/>
+  <circle cx="256" cy="256" r="176" fill="none" stroke="url(#gd)" stroke-width="5" opacity="0.85"/>
+  <!-- رمز العدسة / الرادار -->
+  <circle cx="232" cy="230" r="82" fill="rgba(0,229,255,0.1)" stroke="url(#cy)" stroke-width="14"/>
+  <line x1="292" y1="292" x2="372" y2="372" stroke="url(#cy)" stroke-width="20" stroke-linecap="round"/>
+  <circle cx="232" cy="230" r="34" fill="none" stroke="url(#gd)" stroke-width="7"/>
+  <circle cx="232" cy="230" r="10" fill="#00e5ff"/>
+  <path d="M256 110 L336 360 L176 360 Z" fill="none" stroke="url(#cy)" stroke-width="5" opacity="0.55"/>
+  <text x="256" y="446" text-anchor="middle" font-family="Orbitron, Arial, sans-serif" font-weight="900" font-size="44" fill="#00e5ff" letter-spacing="6">SEARCH</text>
+  <text x="256" y="478" text-anchor="middle" font-family="Tajawal, Arial, sans-serif" font-weight="700" font-size="26" fill="#fbbf24">تخبيط • T5BEET</text>
+</svg>
