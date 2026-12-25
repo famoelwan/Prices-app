@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>وضع التلفزيون الذكي | برنامج سيرش & تخبيط</title>
+  <meta name="theme-color" content="#040b14" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #040b14;
+      --cyan: #00e5ff;
+      --cyan-soft: #38bdf8;
+      --gold: #fbbf24;
+      --green: #22c55e;
+      --text-main: #f0f9ff;
+      --text-muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      width: 100%; min-height: 100vh;
+      background: radial-gradient(circle at 75% 25%, #0b2442 0%, #040b14 68%);
+      color: var(--text-main);
+      font-family: 'Cairo', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* خلفية شبكية خفيفة */
+    body::before {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    .tv-shell {
+      position: relative; z-index: 1;
+      max-width: 1720px; margin: 0 auto;
+      padding: 22px 34px 26px;
+      display: flex; flex-direction: column; gap: 20px;
+      min-height: 100vh;
+    }
+
+    /* الشريط العلوي */
+    .tv-topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(0,229,255,0.25);
+    }
+    .tv-nav {
+      display: flex; align-items: center; gap: 22px;
+    }
+    .tv-nav-item {
+      background: none; border: none; color: var(--text-muted);
+      font-family: 'Cairo', sans-serif; font-size: 1.15rem; font-weight: 700;
+      padding: 8px 14px; border-radius: 10px; cursor: pointer; transition: 0.2s;
+      text-decoration: none;
+    }
+    .tv-nav-item:hover, .tv-nav-item.active, .tv-nav-item.tv-focus {
+      color: #fff;
+      background: rgba(0,229,255,0.16);
+      box-shadow: 0 0 18px rgba(0,229,255,0.35);
+      outline: 2px solid var(--cyan);
+    }
+    .tv-brand {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .tv-brand-text { text-align: left; }
+    .tv-brand-text h1 { font-size: 1.45rem; font-weight: 900; color: var(--cyan); line-height: 1.1; }
+    .tv-brand-text span { font-size: 0.78rem; color: var(--text-muted); }
+    .tv-logo-badge {
+      width: 64px; height: 64px; border-radius: 50%;
+      border: 2px solid var(--cyan);
+      box-shadow: 0 0 22px rgba(0,229,255,0.55);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: radial-gradient(circle, rgba(0,229,255,0.3), #051322);
+      font-size: 0.68rem; font-weight: 900; color: var(--gold);
+    }
+    .tv-clock {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'Orbitron', sans-serif; font-size: 1.05rem; color: #e2e8f0;
+    }
+
+    /* قسم الهيرو السينمائي */
+    .tv-hero {
+      position: relative;
+      border-radius: 22px;
+      padding: 28px 34px;
+      background:
+        linear-gradient(100deg, rgba(4,11,20,0.96) 0%, rgba(6,25,48,0.88) 55%, rgba(0,229,255,0.14) 100%);
+      border: 1px solid rgba(0,229,255,0.42);
+      box-shadow: 0 0 42px rgba(0,229,255,0.2);
+      display: grid; grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px; align-items: center;
+      overflow: hidden;
+      min-height: 310px;
+    }
+    .tv-hero-tag {
+      color: var(--cyan); font-weight: 800; font-size: 0.95rem; margin-bottom: 8px;
+    }
+    .tv-hero h2 {
+      font-size: 2.35rem; font-weight: 900; line-height: 1.25;
+      margin-bottom: 12px;
+      text-shadow: 0 0 22px rgba(0,229,255,0.45);
+    }
+    .tv-hero p {
+      font-size: 1.02rem; color: #cbd5e1; line-height: 1.65; margin-bottom: 20px;
+      max-width: 680px;
+    }
+    .tv-hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .tv-btn {
+      padding: 12px 26px; border-radius: 50px;
+      font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 1rem;
+      cursor: pointer; border: 1px solid var(--cyan);
+      background: linear-gradient(135deg, rgba(0,229,255,0.3), rgba(0,229,255,0.08));
+      color: #fff; box-shadow: 0 0 22px rgba(0,229,255,0.35);
+      transition: 0.2s; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .tv-btn:hover, .tv-btn:focus-visible, .tv-btn.tv-focus {
+      background: var(--cyan); color: #03101c;
+      box-shadow: 0 0 32px var(--cyan); outline: none;
+    }
+    .tv-btn.secondary {
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(0,229,255,0.4); color: #e2e8f0;
+      box-shadow: none;
+    }
+    .tv-btn.secondary:hover, .tv-btn.secondary.tv-focus {
+      background: rgba(0,229,255,0.22); color: #fff;
+    }
+
+    /* الرسم الهولوجرامي للهرم في الهيرو */
+    .tv-hero-visual {
+      position: relative; width: 100%; height: 270px;
+      border-radius: 16px; overflow: hidden;
+      background: rgba(4, 12, 24, 0.55);
+      border: 1px solid rgba(0,229,255,0.28);
+    }
+    #tvPyramidCanvas { width: 100%; height: 100%; display: block; }
+
+    /* صف الحلقات والتحقيقات */
+    .tv-row-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .tv-row-header h3 { font-size: 1.35rem; font-weight: 900; }
+    .tv-row-hint { font-size: 0.88rem; color: var(--cyan-soft); }
+
+    .tv-episodes-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .tv-ep-card {
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(8, 21, 39, 0.9);
+      border: 2px solid rgba(0,229,255,0.22);
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      display: flex; flex-direction: column;
+      outline: none;
+    }
+    .tv-ep-card:hover, .tv-ep-card.tv-focus {
+      transform: scale(1.045);
+      border-color: var(--cyan);
+      box-shadow: 0 0 32px rgba(0,229,255,0.55), inset 0 0 18px rgba(0,229,255,0.18);
+    }
+    .tv-ep-thumb {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden;
+      background: #061426;
+    }
+    .tv-ep-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .tv-ep-duration {
+      position: absolute; bottom: 8px; left: 8px;
+      background: rgba(4,11,20,0.86); border: 1px solid var(--cyan);
+      color: #fff; font-size: 0.72rem; padding: 2px 8px; border-radius: 6px;
+      font-family: 'Orbitron', sans-serif;
+    }
+    .tv-ep-body { padding: 12px 12px 14px; display: flex; flex-direction: column; gap: 5px; }
+    .tv-ep-body h4 { font-size: 0.98rem; font-weight: 800; color: #fff; }
+    .tv-ep-body p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.45; }
+
+    /* شريط تلميحات الريموت السفلي */
+    .tv-remote-bar {
+      margin-top: auto;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      gap: 14px; padding-top: 14px;
+      border-top: 1px solid rgba(0,229,255,0.22);
+      font-size: 0.85rem; color: var(--text-muted);
+    }
+    .tv-remote-group { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .remote-key {
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .key-badge {
+      background: rgba(0,229,255,0.14); border: 1px solid var(--cyan);
+      color: var(--cyan); font-weight: 800; font-size: 0.75rem;
+      padding: 2px 9px; border-radius: 6px; font-family: 'Orbitron', sans-serif;
+    }
+
+    /* نافذة المشغل السينمائي */
+    .tv-modal {
+      position: fixed; inset: 0; z-index: 3000;
+      background: rgba(2, 7, 14, 0.9); backdrop-filter: blur(12px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 28px; opacity: 0; visibility: hidden; transition: 0.25s;
+    }
+    .tv-modal.open { opacity: 1; visibility: visible; }
+    .tv-modal-box {
+      width: 100%; max-width: 1120px;
+      background: #071324; border: 1px solid var(--cyan);
+      border-radius: 20px; overflow: hidden;
+      box-shadow: 0 0 50px rgba(0,229,255,0.4);
+    }
+    .tv-modal-head {
+      padding: 14px 20px; display: flex; align-items: center; justify-content: space-between;
+      background: rgba(0,229,255,0.08); border-bottom: 1px solid rgba(0,229,255,0.25);
+    }
+    .tv-modal-head h4 { font-size: 1.2rem; font-weight: 900; color: #fff; }
+    .tv-close-btn {
+      background: rgba(239,68,68,0.2); border: 1px solid rgba(239,68,68,0.6);
+      color: #fecaca; padding: 6px 14px; border-radius: 50px;
+      font-family: 'Cairo', sans-serif; font-weight: 800; cursor: pointer;
+    }
+    .tv-video-wrap {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000;
+    }
+    .tv-video-wrap iframe {
+      position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+    }
+
+    @media (max-width: 1200px) {
+      .tv-episodes-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .tv-hero { grid-template-columns: 1fr; }
+      .tv-hero h2 { font-size: 1.7rem; }
+    }
+    @media (max-width: 720px) {
+      .tv-shell { padding: 14px 14px 20px; }
+      .tv-episodes-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tv-nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="tv-shell">
+
+    <!-- الشريط العلوي -->
+    <header class="tv-topbar">
+      <nav class="tv-nav" aria-label="تنقل التلفزيون">
+        <a class="tv-nav-item active" href="./tv.html">الرئيسية</a>
+        <a class="tv-nav-item" href="./categories.html">الحلقات</a>
+        <a class="tv-nav-item" href="./projects.html">التحقيقات</a>
+        <a class="tv-nav-item" href="./index.html">البحث</a>
+      </nav>
+
+      <div class="tv-brand">
+        <div class="tv-brand-text">
+          <h1>برنامج سيرش</h1>
+          <span>البحث مستمر خلف الواقع</span>
+        </div>
+        <div class="tv-logo-badge">
+          <span>سيرش</span>
+          <span style="color:var(--cyan); font-family:Orbitron,sans-serif;">SEARCH</span>
+        </div>
+      </div>
+
+      <div class="tv-clock">
+        <span>👤</span>
+        <span id="tvClock">21:45</span>
+        <span style="color:var(--green);">● Smart TV 4K</span>
+      </div>
+    </header>
+
+    <!-- الهيرو السينمائي -->
+    <section class="tv-hero">
+      <div>
+        <div class="tv-hero-tag">SEARCH - برنامج سيرش</div>
+        <h2>أسرار الهرم الأكبر:<br/>الممر الخفي والفراغ الغامض</h2>
+        <p>تحقيق استقصائي يكشف أسرار الفراغات والممرات المخفية بتقنيات المسح الحديثة — تجربة مشاهدة سينمائية 10-Foot UI.</p>
+        <div class="tv-hero-actions">
+          <button class="tv-btn" id="tvWatchNowBtn">▶ شاهد الآن</button>
+          <button class="tv-btn secondary" id="tvDetailsBtn">المزيد من التفاصيل</button>
+        </div>
+      </div>
+
+      <div class="tv-hero-visual">
+        <canvas id="tvPyramidCanvas"></canvas>
+      </div>
+    </section>
+
+    <!-- صف الحلقات والتحقيقات -->
+    <section>
+      <div class="tv-row-header">
+        <h3>الحلقات والتحقيقات</h3>
+        <span class="tv-row-hint">استخدم أزرار الأسهم للتنقل ثم OK للتشغيل</span>
+      </div>
+      <div class="tv-episodes-row" id="tvEpisodesRow"></div>
+    </section>
+
+    <!-- شريط الريموت السفلي -->
+    <footer class="tv-remote-bar">
+      <div class="tv-remote-group">
+        <span class="remote-key"><span class="key-badge">D-Pad</span> للتنقل</span>
+        <span class="remote-key"><span class="key-badge">OK / Enter</span> اختيار وتشغيل</span>
+        <span class="remote-key"><span class="key-badge">Return / Esc</span> رجوع وإغلاق</span>
+        <span class="remote-key"><span class="key-badge">F1-F4</span> تنقل سريع بين الشاشات</span>
+      </div>
+      <div style="color:var(--gold); font-weight:700;">تخبيط • T5BEET — HUD v3.4.1</div>
+    </footer>
+  </div>
+
+  <!-- نافذة المشغل السينمائي -->
+  <div class="tv-modal" id="tvPlayerModal" role="dialog" aria-modal="true">
+    <div class="tv-modal-box">
+      <div class="tv-modal-head">
+        <h4 id="tvModalTitle">تشغيل الحلقة</h4>
+        <button class="tv-close-btn" id="tvCloseModalBtn">✕ رجوع (Esc)</button>
+      </div>
+      <div class="tv-video-wrap">
+        <iframe id="tvIframe" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+    import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD4i406EEdn8MbTnDSYnsWDeuYUPfBeMNM",
+      authDomain: "content-data-aa8e6.firebaseapp.com",
+      projectId: "content-data-aa8e6",
+      storageBucket: "content-data-aa8e6.firebasestorage.app",
+      messagingSenderId: "270635766733",
+      appId: "1:270635766733:web:8d912f29491ca6783e2a84",
+      measurementId: "G-862K6FFB1X"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    getAnalytics(app);
+    const db = getFirestore(app);
+
+    // حلقات التلفزيون الافتراضية (مطابقة للصورة المرجعية)
+    const DEFAULT_TV_EPISODES = [
+      {
+        title: "الحلقة 1: أسرار الهرم الأكبر — الممر الخفي",
+        desc: "كشف الفراغ الغامض والممر السري بتقنيات المسح الحديثة.",
+        badge: "شاهد الآن • جديد",
+        duration: "42:15",
+        imageUrl: "https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=900&q=80",
+        youtubeVideoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+      },
+      {
+        title: "الحلقة 2: ملفات غامضة",
+        desc: "ماذا وراء البوابات الحجرية والفراغات؟",
+        badge: "تحقيق استقصائي",
+        duration: "35:40",
+        imageUrl: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80",
+        youtubeVideoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+      },
+      {
+        title: "الحلقة 3: تحليلات تفاعلية",
+        desc: "الغموض والمستقبل الرقمي بتقنيات الهولوجرام.",
+        badge: "تفاعلي HUD",
+        duration: "28:10",
+        imageUrl: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80",
+        youtubeVideoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+      },
+      {
+        title: "الحلقة 4: أسرار تحت الأرض",
+        desc: "المسح الميداني للطبقات والأنفاق المخفية.",
+        badge: "وثائقي",
+        duration: "39:05",
+        imageUrl: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=900&q=80",
+        youtubeVideoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+      },
+      {
+        title: "الحلقة 5: الروبوت والمسح الراداري",
+        desc: "كيف تقرأ الكاميرات ثلاثية الأبعاد ما تحت الأرض؟",
+        badge: "تكنولوجيا",
+        duration: "26:30",
+        imageUrl: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=900&q=80",
+        youtubeVideoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+      }
+    ];
+
+    // ساعة حية
+    function updateClock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      document.getElementById("tvClock").textContent = `${hh}:${mm}`;
+    }
+    updateClock();
+    setInterval(updateClock, 30000);
+
+    // تحويل رابط يوتيوب إلى Embed
+    function toEmbed(url) {
+      if (!url) return "https://www.youtube.com/embed/dQw4w9WgXcQ";
+      try {
+        const u = new URL(url);
+        const v = u.searchParams.get("v");
+        const list = u.searchParams.get("list");
+        if (v && list) return `https://www.youtube.com/embed/${encodeURIComponent(v)}?list=${encodeURIComponent(list)}`;
+        if (list) return `https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(list)}`;
+        if (v) return `https://www.youtube.com/embed/${encodeURIComponent(v)}`;
+        if (u.pathname.includes("/embed/")) return url;
+        const seg = u.pathname.split("/").filter(Boolean).pop();
+        if (seg) return `https://www.youtube.com/embed/${encodeURIComponent(seg)}`;
+      } catch (e) {}
+      return url;
+    }
+
+    // عناصر المودال
+    const modal = document.getElementById("tvPlayerModal");
+    const iframe = document.getElementById("tvIframe");
+    const modalTitle = document.getElementById("tvModalTitle");
+
+    function openTvPlayer(title, url) {
+      modalTitle.textContent = title;
+      iframe.src = toEmbed(url) + "&autoplay=1";
+      modal.classList.add("open");
+    }
+    function closeTvPlayer() {
+      modal.classList.remove("open");
+      iframe.src = "";
+    }
+    document.getElementById("tvCloseModalBtn").addEventListener("click", closeTvPlayer);
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeTvPlayer(); });
+
+    // عرض الحلقات
+    let episodes = [...DEFAULT_TV_EPISODES];
+    function renderEpisodes() {
+      const row = document.getElementById("tvEpisodesRow");
+      row.innerHTML = episodes.slice(0, 5).map((ep, idx) => `
+        <article class="tv-ep-card" tabindex="0" data-ep-idx="${idx}">
+          <div class="tv-ep-thumb">
+            <img src="${ep.imageUrl}" alt="${ep.title}" loading="lazy"
+                 onerror="this.src='https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80'" />
+            <span class="tv-ep-duration">${ep.duration || "30:00"}</span>
+          </div>
+          <div class="tv-ep-body">
+            <span style="font-size:0.74rem; color:var(--gold); font-weight:700;">${ep.badge || "حلقة مميزة"}</span>
+            <h4>${ep.title}</h4>
+            <p>${ep.desc}</p>
+          </div>
+        </article>
+      `).join("");
+
+      row.querySelectorAll(".tv-ep-card").forEach(card => {
+        const idx = Number(card.dataset.epIdx);
+        const open = () => openTvPlayer(episodes[idx].title, episodes[idx].youtubeVideoUrl);
+        card.addEventListener("click", open);
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
+        });
+      });
+
+      // تركيز افتراضي على أول بطاقة
+      const first = row.querySelector(".tv-ep-card");
+      if (first) first.focus();
+    }
+
+    // جلب المشاريع من Firebase إن توفرت لتعزيز الحلقات
+    async function loadFromFirebase() {
+      try {
+        const snap = await getDocs(collection(db, "projects"));
+        if (!snap.empty) {
+          const dbProjects = snap.docs.map(d => d.data()).filter(p => p.title);
+          if (dbProjects.length) {
+            episodes = dbProjects.map(p => ({
+              title: p.title,
+              desc: p.subtitle || "مشروع تفاعلي هولوجرامي",
+              badge: p.categoryName || "تحقيق",
+              duration: p.telemetry?.depth || "HUD",
+              imageUrl: p.imageUrl,
+              youtubeVideoUrl: p.youtubeVideoUrl
+            }));
+          }
+        }
+      } catch (e) {
+        console.warn("[TV] استخدام الحلقات المحلية:", e);
+      }
+      renderEpisodes();
+    }
+
+    // زر شاهد الآن + المزيد من التفاصيل
+    document.getElementById("tvWatchNowBtn").addEventListener("click", () => {
+      openTvPlayer(episodes[0].title, episodes[0].youtubeVideoUrl);
+    });
+    document.getElementById("tvDetailsBtn").addEventListener("click", () => {
+      location.href = "./projects.html";
+    });
+
+    // ================= رسم الهرم الهولوجرامي الخلفي في الهيرو =================
+    const canvas = document.getElementById("tvPyramidCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function resizeCanvas() {
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = canvas.clientWidth * dpr;
+      canvas.height = canvas.clientHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resizeCanvas);
+
+    function rotateY(p, a) {
+      const c = Math.cos(a), s = Math.sin(a);
+      return { x: p.x * c - p.z * s, y: p.y, z: p.x * s + p.z * c };
+    }
+    function project(p, w, h) {
+      const fov = 420;
+      const z = p.z + 4.4;
+      const f = (fov / Math.max(0.2, z)) * 1.15;
+      return { x: w / 2 + p.x * f, y: h / 2 + p.y * f + 18 };
+    }
+    function line3d(a, b, w, h, color, lw = 2) {
+      const pa = project(a, w, h);
+      const pb = project(b, w, h);
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = lw;
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 12;
+      ctx.beginPath();
+      ctx.moveTo(pa.x, pa.y);
+      ctx.lineTo(pb.x, pb.y);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawPyramid(now) {
+      const t = now * 0.001;
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      const a = t * 0.45;
+      const s = 0.95;
+      const baseY = 0.72;
+      const apex = rotateY({ x: 0, y: -1.35, z: 0 }, a);
+      const b1 = rotateY({ x: -s, y: baseY, z: -s }, a);
+      const b2 = rotateY({ x: s, y: baseY, z: -s }, a);
+      const b3 = rotateY({ x: s, y: baseY, z: s }, a);
+      const b4 = rotateY({ x: -s, y: baseY, z: s }, a);
+
+      // شبكة الأرضية
+      for (let i = -3; i <= 3; i++) {
+        const v = (i / 3) * 2.2;
+        line3d(rotateY({ x: -2.2, y: 0.8, z: v }, a), rotateY({ x: 2.2, y: 0.8, z: v }, a), w, h, "rgba(0,229,255,0.15)", 1);
+        line3d(rotateY({ x: v, y: 0.8, z: -2.2 }, a), rotateY({ x: v, y: 0.8, z: 2.2 }, a), w, h, "rgba(0,229,255,0.15)", 1);
+      }
+
+      // الحواف
+      const pts = [b1, b2, b3, b4];
+      for (let i = 0; i < 4; i++) {
+        line3d(pts[i], pts[(i + 1) % 4], w, h, "#00e5ff", 2.2);
+        line3d(pts[i], apex, w, h, "#38bdf8", 2.2);
+      }
+
+      // خطوط داخلية
+      for (let lv = 0.22; lv < 0.9; lv += 0.22) {
+        const r = s * (1 - lv);
+        const y = baseY + (apex.y - baseY) * lv;
+        const p = [
+          rotateY({ x: -r, y, z: -r }, a),
+          rotateY({ x: r, y, z: -r }, a),
+          rotateY({ x: r, y, z: r }, a),
+          rotateY({ x: -r, y, z: r }, a)
+        ];
+        for (let i = 0; i < 4; i++) line3d(p[i], p[(i + 1) % 4], w, h, "rgba(0,229,255,0.42)", 1.2);
+      }
+
+      // شعاعان متقاطعان من القمة (كما في صورة التلفزيون)
+      const beamPulse = 0.45 + 0.3 * Math.sin(t * 2.5);
+      const pApex = project(apex, w, h);
+      const pLeft = project(rotateY({ x: -1.4, y: -0.2, z: 0.4 }, a), w, h);
+      const pRight = project(rotateY({ x: 1.4, y: -0.4, z: -0.3 }, a), w, h);
+      ctx.save();
+      ctx.strokeStyle = `rgba(0,229,255,${beamPulse})`;
+      ctx.lineWidth = 3;
+      ctx.shadowColor = "#00e5ff";
+      ctx.shadowBlur = 18;
+      ctx.beginPath();
+      ctx.moveTo(pApex.x, pApex.y);
+      ctx.lineTo(pLeft.x, pLeft.y);
+      ctx.moveTo(pApex.x, pApex.y);
+      ctx.lineTo(pRight.x, pRight.y);
+      ctx.stroke();
+      ctx.restore();
+
+      requestAnimationFrame(drawPyramid);
+    }
+
+    // الإقلاع
+    resizeCanvas();
+    requestAnimationFrame(drawPyramid);
+    renderEpisodes();
+    loadFromFirebase();
+  </script>
+
+  <!-- جسر PWA + Smart TV D-Pad -->
+  <script src="./pwa-tv-bridge.js" defer></script>
+</body>
+</html>
